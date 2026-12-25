@@ -1,0 +1,89 @@
+<style>
+#f55{--deep:#10363b;--bright:#96e8c6;--accent:#006c5c;--muted:#51666b}
+#f55 .hero55{background:var(--deep);padding:24px;color:white;border-radius:16px}
+#f55 .hero55 small{color:var(--bright);letter-spacing:1px}
+#f55 .hero55 p{margin-bottom:0;color:#d0e3e1}
+#f55 #from-factor-optimizer{background:#dff4e9;color:#123b35;border-color:#dff4e9;margin-top:14px;max-width:100%;min-height:44px;text-align:left}
+#f55 #from-factor-optimizer:hover{background:#b9e9d5}
+#f55 #from-factor-optimizer:focus-visible{outline:2px solid #96e8c6;outline-offset:3px}
+#f55 h1{font:normal clamp(27px,4vw,38px) Georgia;margin:9px 0 6px}
+#f55 .settings{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+#f55 label{font-size:13px;color:#455962}
+#f55 select,#f55 input{display:block;font:inherit;max-width:100%;min-width:0;width:100%;margin-top:5px;border-radius:7px;background:white;border:1px solid #bbcac6;color:#163c40;padding:8px}
+#f55 #strategy55,#f55 #pick55,#f55 #stock55{width:auto;margin:0}
+#f55 .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+#f55 .rail div{background:#eff3ee;padding:14px;border-radius:10px}
+#f55 strong{display:block;font-size:clamp(16px,2.1vw,25px)}
+#f55 .scroll{overflow:auto}
+#f55 td,#f55 th{padding:9px 10px;font-size:14px}
+#f55 .picked td{background:#dff4e9;font-weight:600}
+#f55 td:first-child,#f55 th:first-child{z-index:1}
+#f55 .lead{margin:12px 0;border-left:3px solid #13846b;padding:4px 12px}
+#f55 .btn{background:var(--accent);color:white}
+#f55 details{border-top:1px solid #e2e9e4;margin:15px 0 0;padding-top:14px}
+#f55 summary{cursor:pointer}
+#f55 .tiny{font-size:13px;color:var(--muted)}
+#f55 .note{background:#fff1d1;color:#634615;border-radius:8px;padding:12px}
+#f55 .bar55{display:block;height:6px;background:#12755f;border-radius:4px;margin-top:4px;margin-left:auto}
+#f55 .line55{height:232px;width:100%;display:block}
+#f55 .badge{display:inline-block;border-radius:6px;padding:3px 6px;background:#dff4e9}
+#f55 .learning{background:#f1f5f3;padding:12px 16px;border-radius:9px;margin-top:14px}
+#f55 .learning p{margin:6px 0}
+#f55 .chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+#f55 .chips span{border-left:6px solid;padding-left:6px}
+@media(max-width:730px){#f55 .settings{grid-template-columns:1fr 1fr}#f55 .rail{grid-template-columns:1fr 1fr}#f55 .rail div{padding:8px}#f55 .hero55{padding:17px}#switch button{flex-basis:29%}}
+</style>
+<div id=f55 hidden>
+<div class=hero55><small>RESEARCH LAB &nbsp; / &nbsp; 10 SEMICONDUCTOR STOCKS</small>
+<h1>Can financial statements improve stock selection?</h1>
+<p>Rank companies with public filings, follow a decision from source to trade and compare the result with the sector.</p>
+<button type=button id=from-factor-optimizer>Inspect optimizer weights and validation</button></div>
+<section>
+<div class=row><h2>Set up the test</h2><button id=restore55>Reset</button></div>
+<form id=inputs55>
+<div class=settings>
+<label>Start month<select id=from55></select></label>
+<label>End month<select id=to55></select></label>
+<label>Top stocks<select id=n55></select></label>
+<label>Cost per side (bp)<input id=bp55 type=number required min=0 max=100 step=.1 value=5></label>
+<label>Starting USD<input id=seed55 type=number min=1000 max=100000000 step=1 required value=1000000></label>
+</div>
+<div style="margin-top:14px" class=row><div class=tiny id=hint55>All portfolios use the same starting cash. 5 bp means $5 per $10,000 traded.</div><button class=btn>Run comparison</button></div>
+</form></section>
+<div id=results55>
+<section><div class=row><h2 id=heading55></h2><select id=strategy55 aria-label="Portfolio to explain"></select></div>
+<div class=rail id=cards55></div>
+<p class=lead id=takeaway55></p>
+<div id=legend55 class=chips></div>
+<svg id=chart55 class=line55 role=img aria-label="Growth of a simulated investment in USD"></svg>
+<div class=scroll id=scores55></div>
+<p class=tiny>Bars show ending wealth relative to the largest ending balance. Select a portfolio above to follow it through every section.</p>
+<details><summary>Learn the strategies and metrics</summary>
+<p><b>Value</b> ranks annual diluted earnings per share divided by the signal-date close. Higher yield means more accounting earnings per dollar. A cyclical peak can make a company look cheap.</p>
+<p><b>Cash quality</b> ranks (operating cash flow − net income) / ending assets. Large noncash charges can boost this proxy. <b>Profitability</b> ranks operating income / ending assets.</p>
+<p><b>Composite</b> averages the three percentile ranks. Each single factor and the composite buy equal amounts of the top N stocks. Ties use ticker order in the dataset.</p>
+<p><b>Min variance</b> uses the last 126 sessions to estimate each stock’s volatility and how its returns move with the others. It scales the estimated co-movements down by 20%, then finds the fully invested mix with the lowest estimated variance, with no shorts and a 35% cap per stock. The comparison with equal weight shows how much realized risk, return and trading costs differed in this sample.</p>
+<p><b>Equal weight</b> resets all ten holdings monthly. SOXX and SPY are single ETF purchases held to the end. Risk statistics use 252 sessions, zero risk-free rate and SPY as the market. CAGR is compounded annual growth. Drawdown measures loss from the previous peak. Sharpe measures return per unit of volatility. Sortino uses downside deviation. Alpha is the compounded daily regression intercept and beta is sensitivity to SPY.</p></details>
+</section>
+<section><div class=row><h2>01 &nbsp; Replay a trade</h2><select id=pick55 aria-label="Replay month"></select></div>
+<p id=timeline55 class=lead></p><p id=weights55></p>
+<div class=scroll id=rank55></div>
+<div class=learning><div class=row><b>Check a company's figures</b><select id=stock55 aria-label="Inspect filing"></select></div><div id=explain55></div></div>
+<small>Annual statements only. A filing must predate the signal day. Lagging the information helps prevent trades based on later disclosures.</small>
+</section>
+<section><h2>02 &nbsp; What was happening with interest rates?</h2><div class=rail id=rates55></div>
+<p id=ratetext55></p><div id=regime55 class=scroll></div>
+<p class=tiny>These are averages of calendar-month returns grouped by the preceding yield spread. An inverted curve means the two-year yield exceeded the ten-year yield. These groups describe the past. Interest rates never determine trades.</p></section>
+<section><h2>03 &nbsp; Does one stock drive the result?</h2><p id=robust55></p><div class=scroll id=drop55></div>
+<p class=note>All ten stocks were chosen retrospectively. Removing one at a time tests concentration, but it cannot recover delisted companies or eliminate survivorship bias. Simulated returns do not establish future performance.</p>
+<div class=row><button id=export55 class=btn>Decisions CSV</button><button id=values55>Daily values CSV</button><button id=notes55>Study notes</button></div>
+</section>
+</div>
+<section><h2>Research notes</h2><p>AMD · NVDA · INTC · MU · ON · TXN · QCOM · ADI · AMAT · LRCX</p>
+<p>Use <b>Backtest</b> for the original five-stock machine learning lab. The filing analyst, valuation and financial tabs retain their original five-company scope. This experiment uses no language-model forecasts.</p>
+<details><summary>Sources, trading assumptions and limitations</summary>
+<p><a href="https://www.sec.gov/about/developer-resources">SEC Company Facts</a> supplied annual 10-K figures. The formulas use the latest eligible original filing, exclude amendments, and use continuing-operations EPS for ADI when ordinary diluted EPS is missing. Reported EPS is divided by later split factors for NVIDIA and Lam Research to match split-adjusted prices.</p>
+<p><a href="https://finance.yahoo.com/quote/SOXX/history/">Yahoo Finance</a> supplied split-adjusted closing prices for valuation and dividend-adjusted prices for returns. <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed">U.S. Treasury</a> supplied daily par yields, taken strictly before the signal date. The series reflect the downloaded vintage, which may include revisions. The snapshot ends November 30, 2026. Personal educational use only.</p>
+<p>Initial cash earns zero until the first execution. Signals use the last common close before each month. Positions drift until the next rebalance at the first common session’s close. Trading costs include fees and slippage per dollar traded in either direction. Fractional holdings, no forced liquidation, leverage, taxes, shorting, market impact or capacity limits. The entire ten-stock sample is chosen in hindsight.</p>
+<p>These prices and annual figures are frozen for repeatable results. Source users can rebuild the snapshot with the documented refresh command. The latest filings are never used for earlier decisions.</p>
+</details></section></div>

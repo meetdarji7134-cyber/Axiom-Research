@@ -1,0 +1,76 @@
+<style>
+#bt{--ink:#113b40;--jade:#007e70;--blue:#4367b2;--amber:#b35814;--gray:#706784}
+#bt .cover{background:var(--ink);color:white;border-radius:17px;padding:24px;margin:14px 0}
+#bt h1{font:normal clamp(27px,4vw,39px) Georgia;margin:5px 0 9px}
+#bt .cover small{color:#b7e2d6;letter-spacing:1px}
+#bt .cover p{color:#d5e5e2;margin-bottom:0}
+#bt .control{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0}
+#bt label{font-size:13px;color:#43595e}
+#bt input,#bt select{display:block;max-width:100%;min-width:0;width:100%;font:inherit;background:#fff;color:#10343b;padding:9px;border:1px solid #c7d7d2;border-radius:7px;margin-top:4px}
+#bt .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#bt .mini div{padding:12px;border-radius:9px;background:#eef3ee}
+#bt strong{display:block;font-size:clamp(18px,2.3vw,25px)}
+#bt .scroll{overflow:auto}
+#bt td,#bt th{padding:9px 11px;font-size:14px}
+#bt td:first-child,#bt th:first-child{z-index:1}
+#bt .sel td{background:#e1f2eb;font-weight:600}
+#bt details{margin-top:12px;padding:14px 0;border-top:1px solid #dde4df}
+#bt #lines{display:block;width:100%;height:280px}
+#bt .key{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px}
+#bt .key i{width:15px;height:4px;border-radius:2px}
+#bt .note{background:#fcf4dc;padding:14px;border-radius:9px;color:#634413}
+#bt .cta{background:#135e56;color:white;border:none}
+#bt #lesson{padding:13px 0;margin:0;font-size:16px}
+#bt #inspect,#bt #month{width:auto}#bt .actions{display:flex;gap:9px;flex-wrap:wrap}
+#bt .timeline{border-left:3px solid #408974;padding-left:13px;margin:16px 0}
+#bt a{overflow-wrap:anywhere}
+@media(max-width:700px){#bt .mini{grid-template-columns:1fr 1fr}#bt .cover{padding:17px}#bt #lines{height:220px}#bt .key{margin-right:8px}#bt #inspect{max-width:100%}}
+</style>
+<div id=bt hidden>
+<div class=cover><small>AXIOM &nbsp; / &nbsp; BACKTEST LAB &nbsp; · &nbsp; HISTORICAL SIMULATION</small>
+<h1>Did the model earn its complexity?</h1>
+<p>Compare two stock selection rules with owning all five chipmakers or holding SPY. Every strategy starts with the same cash and pays the same rate per dollar traded.</p></div>
+<section>
+<div class=row><h2>Design the experiment</h2><button id=defaults>Reset</button></div>
+<form id=config>
+<div class=control>
+<label>Starting USD<input id=seed5 required type=number min=1000 max=100000000 step=1 value=1000000></label>
+<label>First year<select id=start></select></label><label>Last year<select id=end></select></label>
+<label>Stocks held<select id=top><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Fee (bp)<input type=number id=fee min=0 max=100 step=.1 required value=2></label>
+<label>Slippage (bp)<input id=slip type=number min=0 max=200 step=.1 required value=3></label></div>
+<div class=row><small>One basis point (bp) is 0.01%. Fees and slippage apply to buys and sells.</small><button class=cta>Run backtest</button></div><div role=alert id=msg></div>
+</form></section>
+<div id=output>
+<section>
+<div class=row><h2 id=period5></h2><select id=inspect aria-label="Inspect strategy"></select></div>
+<div class=mini id=kpis></div><p id=lesson5></p>
+<div class=row><div id=legend></div><button id=chartType>Show drawdowns</button></div>
+<svg id=lines role=img aria-label="Daily portfolio comparison"></svg>
+<small id=curveInfo></small>
+<div class=scroll id=metrics></div>
+<p class=note>Five companies selected today create hindsight and survivorship bias. Results are illustrative. A five-stock test cannot establish a durable investment advantage.</p>
+<details><summary>Read the scorecard</summary>
+<p>CAGR is compound annual growth. Drawdown is the largest fall from a prior daily peak. Volatility measures the variability of daily returns. Sharpe divides average daily return by its standard deviation. Sortino uses the root mean square of negative daily returns across all sessions.</p>
+<p>Beta measures sensitivity to SPY. Alpha compounds the daily regression intercept against SPY. This single-factor model cannot isolate industry exposure. Ratios use a zero risk-free rate and a 252-session year. Turnover dollars include both buys and sells.</p></details>
+</section>
+<section><div class=row><h2>Replay a decision</h2><select id=month aria-label="Execution month"></select></div>
+<div class=timeline id=story></div><div class=scroll id=signals></div><p id=math></p>
+<details><summary>How the model learns without seeing the next month</summary>
+<p>Rolling ML fits a ridge regression each month to 24 completed months × five companies. Inputs are 21-session return, 126-session return and annualized 63-session volatility. Each is standardized across the five stocks at that date. Targets are the next holding period’s return minus the five-stock average, before costs.</p>
+<p>The model estimates three coefficients by minimizing squared prediction error plus 10 times the sum of squared coefficients. It skips the last incomplete holding interval. The scores rank companies by predicted relative return. They are not probabilities.</p>
+<p>Momentum ranks the same companies by their trailing 126-session returns. Each strategy gives the selected stocks equal weight. Equal weight buys all five monthly. SPY buys once and holds. The local language model stays out of historical signals because it may know future outcomes.</p></details>
+</section>
+<section><h2>Annual returns after costs</h2><div class=scroll id=annual5></div>
+<p>Try holding all five stocks. Both ranking strategies should then match equal weight. Reset, increase slippage and see which approach loses the most.</p>
+<div class=actions><button id=trades>Trade ledger CSV</button><button id=daily>Daily values CSV</button><button id=report>Experiment notes</button></div></section>
+</div>
+<section><h2>Data and assumptions</h2><p id=provenance></p>
+<details><summary>What the simulation includes and leaves out</summary>
+<p>Daily adjusted closes in USD are rebased to 100. Returns reflect vendor adjustments for dividends and splits. The dataset uses shared dates across the six symbols. Only completed calendar years from 2020 to 2025 can be selected. Earlier observations train the model.</p>
+<p>Decisions use the previous month’s final close. Simulated execution occurs at the first common session’s close. The portfolio holds cash earning zero through the initial execution. Dollar orders use fractional positions, no leverage or shorts, and a fixed cost on traded dollars. Values include open holdings without a forced final sale. Taxes, bid depth, changing spreads and market impact are excluded.</p>
+<p>This is a retrospective walk-forward simulation. Data revisions, fixed-universe bias, model choices and repeated experiments can affect results. SPY is an ETF proxy. The filing search cutoff and valuation assumptions are independent of this fixed price history.</p></details>
+<details><summary>Open research tools and sources</summary>
+<p><a href="https://finance.yahoo.com/quote/SPY/history/">Yahoo Finance</a> supplied adjusted price histories for private study. This snapshot does not update automatically. Avoid publishing licensed data.</p>
+<p><a href="https://github.com/stefan-jansen/empyrical-reloaded">Empyrical Reloaded</a> independently checks the default report. <a href="https://github.com/QuantConnect/Lean">LEAN</a> is an open-source alternative to study for event-based execution. <a href="https://www.sec.gov/about/developer-resources">SEC Company Facts</a> supplies the financial engine.</p></details>
+</section></div>

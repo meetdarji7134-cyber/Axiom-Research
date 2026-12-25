@@ -1,0 +1,70 @@
+<style>
+#s8{font-variant-numeric:tabular-nums;color:#12383c;line-height:1.45}
+#s8 .hero8{background:#10363d;color:white;border-radius:16px;padding:24px}
+#s8 h2{font:normal clamp(27px,3vw,38px) Georgia;margin:8px 0}
+#s8 h3{font-size:19px;margin:0 0 8px}
+#s8 .hero8 small{color:#98e6cb;letter-spacing:1.2px}
+#s8 .hero8 p{color:#d9ece7}
+#s8 .grid8{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#s8 .card8{padding:19px;background:white;border:1px solid #dbe2dd;border-radius:14px;min-width:0;margin-top:14px}
+#s8 .bar8{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}
+#s8 .stress-link8{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center}
+#s8 .stress-link8 small{color:#d9ece7;letter-spacing:0}
+#s8 select,#s8 button{border:1px solid #c0d3ce;padding:9px 12px;border-radius:8px;background:white;color:#11393e;font-size:14px;max-width:100%}
+#s8 button:hover{background:#d7f3e6}
+#s8 .go8{background:#096956;color:white;font-weight:bold}
+#s8 .go8:hover{background:#164438}
+#s8 p,#s8 details{font-size:14px;margin:9px 0}
+#s8 .scroll8{overflow:auto}
+#s8 table{width:100%;white-space:nowrap;font-size:14px;border-collapse:collapse}
+#s8 td,#s8 th{border-bottom:1px solid #e6ebe7;text-align:right;padding:9px 7px}
+#s8 td:first-child,#s8 th:first-child{text-align:left;position:static;background:inherit}
+#s8 th{font-size:12px;color:#536965}
+#s8 .active8{background:#e0f4eb;font-weight:600}
+#s8 .num8{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #426164;margin-top:18px;padding-top:16px;gap:12px}
+#s8 .num8 strong{font:normal clamp(21px,3vw,31px) Georgia;display:block}
+#s8 .num8 small{letter-spacing:0}
+#s8 .up8{color:#08745f}#s8 .dn8{color:#a34d25}
+#s8 .row8{display:grid;grid-template-columns:34% 1fr 25%;align-items:center;font-size:13px;gap:5px;margin:16px 0}
+#s8 .row8 b{text-align:right}
+#s8 .row8 div{background:linear-gradient(90deg,transparent 49.5%,#a1b7b3 49.5%,#a1b7b3 50.5%,transparent 50.5%)}
+#s8 .row8 i{display:block;height:13px;border-radius:3px}
+#s8 summary{cursor:pointer;font-weight:600}
+#s8 .call8{border-left:3px solid #15866a;padding:6px 12px;background:#eff8f3}
+#s8 .mut8{color:#536965;font-size:13px}
+@media(max-width:800px){#s8 .grid8{grid-template-columns:1fr;gap:0}#s8 .card8,#s8 .hero8{padding:13px}#s8 .num8{grid-template-columns:1fr 1fr}#s8 .row8{font-size:12px}#switch button{flex-basis:22%}}
+</style>
+<section id=s8 hidden>
+<div class=hero8>
+<div class=bar8>
+  <small>RESEARCH　 /　 RETURN ATTRIBUTION</small>
+  <div class=bar8>
+    <select id=window8 aria-label="Study window"></select>
+    <div class=stress-link8>
+      <button type=button id=from-attribution-stress aria-describedby=stress-link-window>Stress test Axiom 7</button>
+      <small id=stress-link-window>Uses the selected window.</small>
+    </div>
+  </div>
+</div>
+<h2 id=head8></h2><p id=lead8></p><div id=kpi8 class=num8></div>
+</div>
+<div class=grid8>
+<div class=card8><h3>Axiom 7 · What changed the result?</h3><p class=mut8>Start with SOXX. Change one rule at a time to reach the original Axiom 7 portfolio.</p><div id=bridge8></div><p id=check8 class=call8></p>
+<details><summary>Read the comparison</summary><p>First replace SOXX with all ten stocks rebalanced equally. Then keep only the top five at equal weights. Set aside 5% cash. Finally size by score divided by risk with a 25% cap. Each step includes its own costs and compounding. Order matters. This comparison does not reconstruct the ETF’s individual holdings.</p></details></div>
+<div class=card8><h3>Wealth from $100,000</h3><p id=legend8></p><div id=curve8></div><p id=hint8 class=mut8></p></div>
+</div>
+<div class=card8><div class=bar8><h3>Strategy comparison</h3><label>Inspect <select id=which8></select></label></div>
+<div class=scroll8 id=table8></div>
+<p class=mut8>Fixed rules independent of your Portfolio session. Change Inspect to update the chart, holdings and monthly report. The bridge always explains Axiom 7.</p>
+<details><summary>How the rules work</summary>
+<p>Axiom 7 averages the percentile ranks of earnings yield, cash quality and profitability. Equal sizing buys the same five names in equal amounts. Momentum ranks adjusted price changes from 252 to 21 trading days before the signal. Sales growth ranks year-over-year revenue growth from the last two available annual filings. Five factors averages all five ranks equally.</p>
+<p>Except for equal sizing, each five-stock strategy weights its leaders by (score + 10) divided by annualized volatility over 126 sessions. Targets have a 25% cap and 5% cash reserve. All ten holds equal weights without a reserve. SOXX is bought once. All trades cost 5 basis points per side at the following close. Cash earns zero. No taxes, final liquidation or live orders.</p></details></div>
+<div class=card8><h3>Did the result persist?</h3><div id=split8 class=scroll8></div><p class=mut8>Each window starts with fresh cash. The later period was already visible during development. These are historical comparisons across a fixed list of surviving companies. Picking the best row after seeing returns can overstate performance.</p><button type=button id=from-attribution-validation>Open Validation</button></div>
+<div class=card8><h3 id=stocktitle8></h3><p id=miss8 class=call8></p><div id=stocks8 class=scroll8></div><p class=mut8>Stock P&amp;L includes the previous holdings’ move through the fill close. Difference compares each stock’s gross contribution with the same stock in the all-ten portfolio. Changing exposures and account sizes both matter.</p><p id=net8></p></div>
+<div class=card8><div class=bar8><h3>Monthly manager report</h3><select aria-label="Report month" id=period8></select></div>
+<div id=report8></div>
+<div class=bar8><button class=go8 id=ask8>Draft with local Qwen</button><button id=save8>Save report</button><button id=export8>Monthly CSV</button></div>
+<p id=reply8 role=status></p>
+<details><summary>Check scores and original SEC filings</summary><p id=time8></p><div id=facts8 class=scroll8></div><p>Both sales columns link to filing indexes. Score uses the active strategy on a 0–100 scale. All ten ignores scores. Percentages use unrounded values.</p></details>
+</div>
+</section>

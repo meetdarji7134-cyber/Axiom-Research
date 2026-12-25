@@ -1,0 +1,57 @@
+<style>
+#c6{--sea:#11685e;--ink:#10363d}
+#c6 .mast6{padding:24px;border-radius:15px;background:#10363d;color:white}
+#c6 .mast6 small{color:#98e7cd;letter-spacing:1.4px}
+#c6 h1{font:normal clamp(26px,3vw,37px) Georgia;margin:12px 0}
+#c6 .mast6 p{color:#d4e9e5;margin:8px 0}
+#c6 .mast6 button{color:#11383a}
+#c6 .primary6{background:#9ae6c5;border:0;font-weight:700}
+#c6 .mast6 input{width:100%;border:1px solid #648984;background:#20474d;color:white;border-radius:8px;font:inherit;padding:10px;margin:6px 0 13px}
+#c6 input::placeholder{color:#c4d8d6}
+#c6 button:disabled{opacity:.54;cursor:default}
+#c6 .grid6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+#c6 article{border:1px solid #dbe4e0;border-radius:13px;padding:18px;background:white;overflow-wrap:anywhere}
+#c6 p{margin:8px 0}
+#c6 .bull{border-top:4px solid #197765}
+#c6 .bear{border-top:4px solid #c0743e}
+#c6 h3{font:normal 22px Georgia;margin:5px 0}
+#c6 .fact6{font-size:13px;color:#546964}
+#c6 .metrics6{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+#c6 .metrics6 div{padding:12px;background:#eef4f0;border-radius:8px}
+#c6 strong{font-size:clamp(18px,2vw,24px);display:block}
+#c6 .ref6{display:inline-block;background:#e5f1eb;color:#12685b;border-radius:6px;padding:2px 7px;font-size:13px;text-decoration:none;margin:3px}
+#c6 .ref6:hover{background:#bce7cd}
+#c6 .line6{border-left:3px solid #268675;padding:4px 12px;margin:12px 0}
+#c6 .paper6{padding:14px;background:#fff5dc;color:#70431a;border-radius:8px}
+#c6 details{margin:14px 0;border-top:1px solid #dde6e2;padding-top:14px}
+#c6 summary{cursor:pointer}
+#c6 .cite6{scroll-margin-top:14px;border-top:1px solid #dfebe7;margin-top:14px;padding-top:12px;overflow-wrap:anywhere}
+#c6 .cite6:target{background:#eff8ed}
+#c6 textarea{display:block;font:inherit;width:100%;min-height:95px;padding:10px;border-radius:9px;border:1px solid #abc3bd;margin:8px 0}
+#c6 .actions6{display:flex;gap:8px;flex-wrap:wrap}
+#c6 .issue{color:#ffe0a1!important}
+@media(max-width:650px){#c6 .grid6{grid-template-columns:1fr}#c6 .metrics6{grid-template-columns:1fr 1fr}#c6 .mast6{padding:16px}#switch button{flex-basis:30%}}
+@media print{nav,header,#switch,footer,#c6 button,#c6 input,#c6 .hideprint6{display:none!important}#c6 .mast6,#c6 .mast6 p,#c6 .mast6 small{color:black;background:white}body{background:white;padding:0;font-size:11pt}#c6 article,#c6 .cite6{break-inside:avoid}#c6 .grid6{display:block}#c6 article{margin:8px 0}}
+</style>
+<div id=c6 hidden>
+<div class=mast6><small>INVESTMENT COMMITTEE &nbsp; / &nbsp; RESEARCH ONLY</small>
+<h1 id=ctitle></h1>
+<p id=ctiming></p>
+<label class=hideprint6 for=cquestion>Question for the local model</label><input id=cquestion maxlength=300>
+<div class=actions6><button class=primary6 id=debate6>Run local debate</button><button id=stop6 hidden>Stop</button><button id=download6>Save report</button><button id=print6>Print / PDF</button></div>
+<p id=state6 role=status aria-live=polite></p>
+</div>
+<div id=report6>
+<section id=chair6></section>
+<div class=grid6 id=cases6></div>
+<section id=financial6></section>
+<div class=grid6><article id=quant6></article><article id=risk6></article></div>
+<section id=valuation6></section>
+<section id=checks6></section>
+<section><div class=row><h2>Reviewer’s journal</h2><select id=decision6 aria-label="Reviewer decision"><option>Open question</option><option>Research further</option><option>Watchlist</option><option>Pass</option></select></div>
+<label for=note6>What evidence would change your view?</label><textarea id=note6 maxlength=3000 placeholder="Write your reasoning before looking at future results."></textarea>
+<small>Notes last for this session. Save the report to keep a copy. No orders are placed.</small></section>
+<section><h2>Evidence register</h2><small>Each letter links to an input or calculation used in this review. Check dates and source passages before accepting an argument.</small><div id=evidence6></div></section>
+</div>
+</div>
+<style>#c6 textarea[hidden]{display:none} @media print{#c6 #decision6{display:none}}</style>

@@ -1,0 +1,738 @@
+#optimizer-validation {
+  --optimizer-ink: #29313b;
+  --optimizer-rule: #d6cfc2;
+  --optimizer-annotation: #952f25;
+  color: var(--optimizer-ink);
+  scroll-margin-top: 16px;
+}
+
+#optimizer-validation .optimizer-lead,
+#optimizer-validation .optimizer-allocation-head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+#optimizer-validation .optimizer-lead {
+  justify-content: space-between;
+}
+
+#optimizer-validation .optimizer-lead > div {
+  flex: 1 1 340px;
+  max-width: 64ch;
+}
+
+#optimizer-validation h3,
+#optimizer-validation h4 {
+  margin: 0;
+}
+
+#optimizer-validation h3 {
+  font: 500 clamp(1.5rem,3vw,2.15rem)/1.1 "Iowan Old Style",Palatino,Georgia,serif;
+  letter-spacing: -.035em;
+}
+
+#optimizer-validation .optimizer-lead p,
+#optimizer-validation .optimizer-findings p {
+  margin: 6px 0 0;
+}
+
+#optimizer-validation #optimizer-run {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  min-height: 44px;
+  background-color: #233b53;
+  border-color: #233b53;
+  border-radius: 3px;
+  white-space: normal;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#optimizer-validation #optimizer-run:not([aria-disabled="true"]):is(:hover,:focus-visible) {
+  background-color: #344f6a;
+  border-color: #344f6a;
+  box-shadow: 0 4px 12px #103a3226;
+}
+
+#optimizer-validation .optimizer-action-arrow {
+  flex: 0 0 auto;
+  color: #f1b4a2;
+  font-size: 1.2em;
+  transition: transform 220ms cubic-bezier(.22,.68,.35,1);
+}
+
+#optimizer-validation #optimizer-run:not([aria-disabled="true"]):is(:hover,:focus-visible) .optimizer-action-arrow {
+  transform: translateX(3px);
+}
+
+#optimizer-validation .optimizer-notice {
+  background: #f7f4ed;
+  border-left: 2px solid var(--optimizer-annotation);
+  color: #4a4744;
+  font-size: .875rem;
+  margin: 14px 0 0;
+  padding: 9px 12px;
+}
+
+#optimizer-validation .optimizer-status {
+  color: #4b6960;
+  font-size: .875rem;
+  margin: 6px 0 0;
+}
+
+#optimizer-validation .optimizer-findings {
+  background: #f7f4ed;
+  border-block: 1px solid var(--optimizer-rule);
+  border-inline-start: 2px solid var(--optimizer-annotation);
+  margin: 16px 0 12px;
+  padding: 14px 16px;
+}
+
+#optimizer-validation .optimizer-findings h4 {
+  font: 500 clamp(1.15rem, 2.4vw, 1.6rem)/1.18 "Iowan Old Style",Palatino,Georgia,serif;
+}
+
+#optimizer-validation .optimizer-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: #72a194 #edf4f0;
+}
+
+#optimizer-validation table {
+  background: transparent;
+  border-collapse: collapse;
+  margin: 0;
+  width: 100%;
+}
+
+#optimizer-validation th,
+#optimizer-validation td {
+  border-bottom: 1px solid #dbe7e1;
+  font-size: .875rem;
+  padding: 9px 8px;
+  text-align: right;
+}
+
+#optimizer-validation th {
+  color: #325d51;
+}
+
+#optimizer-validation th:first-child,
+#optimizer-validation td:first-child {
+  background: transparent;
+  left: auto;
+  position: static;
+  text-align: left;
+}
+
+#optimizer-validation tbody th {
+  font-weight: 650;
+}
+
+#optimizer-validation .optimizer-comparison th,
+#optimizer-validation .optimizer-comparison td {
+  white-space: nowrap;
+}
+
+#optimizer-validation .optimizer-figure {
+  background: #faf9f6;
+  border: 1px solid var(--optimizer-rule);
+  border-radius: 4px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+}
+
+#optimizer-validation .optimizer-figure figcaption {
+  font-weight: 650;
+}
+
+#optimizer-validation .optimizer-figure-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+#optimizer-validation #optimizer-chart-title {
+  flex: 1 1 12rem;
+}
+
+#optimizer-validation .optimizer-figure-head label,
+#optimizer-validation .optimizer-risk-inspect label {
+  font-size: .85rem;
+  color: #315456;
+}
+
+#optimizer-validation .optimizer-figure-head select {
+  max-width: 100%;
+  min-height: 44px;
+}
+
+#optimizer-validation .optimizer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: .82rem;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+
+#optimizer-validation .optimizer-legend li::before {
+  border-top: 3px solid #087965;
+  content: '';
+  display: inline-block;
+  margin-inline-end: 6px;
+  vertical-align: 3px;
+  width: 16px;
+}
+
+#optimizer-validation .optimizer-legend li + li::before {
+  border-top: 2px dashed #805120;
+}
+
+#optimizer-validation .optimizer-lines {
+  display: block;
+  height: auto;
+  max-height: 250px;
+  overflow: visible;
+  width: 100%;
+}
+
+#optimizer-validation .optimizer-lines text {
+  fill: #3e6054;
+  font: 11px system-ui;
+}
+
+#optimizer-validation .optimizer-gridline {
+  stroke: #d6e2e6;
+}
+
+#optimizer-validation .optimizer-cursor {
+  stroke: #738a96;
+  stroke-dasharray: 2 4;
+}
+
+#optimizer-validation .optimizer-risk-inspect {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(50px, 1fr);
+  gap: 2px 14px;
+  padding: 8px 0 4px;
+}
+
+#optimizer-validation #optimizer-risk-session {
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  accent-color: #087965;
+}
+
+#optimizer-validation #optimizer-risk-reading {
+  grid-column: 1 / -1;
+  color: #153c43;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+#optimizer-validation .optimizer-allocation {
+  margin-top: 16px;
+}
+
+#optimizer-validation .optimizer-allocation-head h4 {
+  flex: 1 0 auto;
+}
+
+#optimizer-validation .optimizer-allocation-head label,
+#optimizer-validation .optimizer-dates,
+#optimizer-validation .optimizer-weight-summary,
+#optimizer-validation .optimizer-definition,
+#optimizer-validation #optimizer-chart-note,
+#optimizer-validation .optimizer-proof p {
+  color: #4b6960;
+  font-size: .875rem;
+  margin: 6px 0;
+}
+
+#optimizer-validation .optimizer-allocation-head select {
+  min-height: 42px;
+}
+
+#optimizer-validation .optimizer-decision-flow {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 12px 0 8px;
+  padding: 0;
+  border-block: 1px solid var(--optimizer-rule);
+  list-style: none;
+}
+
+#optimizer-validation .optimizer-decision-flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 22px 11px 11px;
+}
+
+#optimizer-validation .optimizer-decision-flow li:nth-child(2) {
+  background: #f7f4ed;
+}
+
+#optimizer-validation .optimizer-decision-flow li > span:first-child {
+  color: var(--optimizer-annotation);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+#optimizer-validation .optimizer-decision-flow strong {
+  font: 600 clamp(1rem,2vw,1.23rem)/1.25 "Iowan Old Style",Palatino,Georgia,serif;
+}
+
+#optimizer-validation .optimizer-decision-flow small {
+  color: #565b61;
+}
+
+#optimizer-validation .optimizer-decision-arrow {
+  position: absolute;
+  inset-block-start: calc(50% - .8em);
+  inset-inline-end: 4px;
+  color: var(--optimizer-annotation);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+#optimizer-validation .optimizer-weights {
+  white-space: normal;
+}
+
+#optimizer-validation .optimizer-weights th:last-child,
+#optimizer-validation .optimizer-weights td:last-child {
+  text-align: left;
+}
+
+#optimizer-validation .optimizer-weights td:last-child {
+  overflow-wrap: anywhere;
+}
+
+#optimizer-validation .optimizer-proof {
+  margin-top: 14px;
+}
+
+#optimizer-validation .optimizer-proof > summary {
+  border-radius: 6px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+#optimizer-validation .optimizer-proof > summary:is(:hover,:focus-visible) {
+  color: #096751;
+  background: #eaf5ef;
+}
+
+#optimizer-validation .optimizer-fresh {
+  border-top: 2px solid #32816f;
+}
+
+#optimizer-validation #optimizer-title {
+  scroll-margin-top: 16px;
+}
+
+#optimizer-validation .optimizer-fresh > p {
+  margin: 6px 0;
+}
+
+#optimizer-validation #optimizer-fresh-status {
+  font-weight: 650;
+  color: #214e40;
+}
+
+#optimizer-validation .optimizer-close-alert {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid #a66b26;
+  border-radius: 6px;
+  background: #fff4e2;
+  color: #67401c;
+  overflow-wrap: anywhere;
+}
+
+#optimizer-validation .optimizer-close-alert[data-state="missed"] {
+  border-color: #aa4035;
+  background: #fcebe9;
+  color: #752f29;
+}
+
+#optimizer-validation .optimizer-close-alert p {
+  margin: 0;
+  font-size: .875rem;
+}
+
+#optimizer-validation .optimizer-close-alert p + p {
+  margin-top: 3px;
+}
+
+#optimizer-validation #optimizer-fresh-independent[data-state="ready"] {
+  background: #e6f4eb;
+  border-radius: 6px;
+  color: #214e40;
+  padding: 7px 10px;
+}
+
+#optimizer-validation #optimizer-fresh-sync[data-error="true"],
+#optimizer-validation #optimizer-fresh-collector[data-warning="true"],
+#optimizer-validation #optimizer-fresh-independent[data-warning="true"],
+#optimizer-validation #optimizer-fresh-feed-result[data-error="true"] {
+  color: #77452b;
+}
+
+#optimizer-validation .optimizer-feed-form {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 24rem;
+}
+
+#optimizer-validation .optimizer-feed-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+}
+
+#optimizer-validation .optimizer-feed-form button {
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+#optimizer-validation .optimizer-fresh-progress {
+  margin-block: 9px;
+}
+
+#optimizer-validation .optimizer-fresh-progress label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+#optimizer-validation .optimizer-fresh-progress progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+#optimizer-validation .optimizer-session-strip {
+  display: grid;
+  grid-template-columns: repeat(var(--session-count), minmax(0, 1fr));
+  gap: 3px;
+  margin: 7px 0 11px;
+}
+
+#optimizer-validation .optimizer-session-strip span {
+  min-height: 9px;
+  border: 1px solid #94aab0;
+  border-radius: 2px;
+  background: #f0f5f6;
+}
+
+#optimizer-validation .optimizer-session-strip .recorded {
+  border-color: #087965;
+  background: #087965;
+}
+
+#optimizer-validation #optimizer-fresh-summary > div {
+  padding: 10px 11px;
+}
+
+#optimizer-validation #optimizer-fresh-summary strong {
+  font: 650 clamp(1rem,3vw,1.35rem) system-ui;
+}
+
+#optimizer-validation #optimizer-fresh-summary small:last-child {
+  display: block;
+  margin-top: 3px;
+  color: #3c625e;
+}
+
+#optimizer-validation .optimizer-receipt-head {
+  margin-top: 8px;
+}
+
+#optimizer-validation #optimizer-fresh-receipt-lock {
+  overflow-wrap: anywhere;
+}
+
+#optimizer-validation .optimizer-receipt-prices :nth-child(3) {
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  #optimizer-validation #optimizer-fresh-summary > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+#optimizer-validation #optimizer-fresh-weights {
+  overflow-wrap: anywhere;
+}
+
+#optimizer-validation #optimizer-fresh-selection {
+  max-width: 100%;
+  min-height: 44px;
+}
+
+#optimizer-validation .optimizer-forward-balances :is(th,td):last-child {
+  text-align: left;
+}
+
+#optimizer-validation .optimizer-forward-balances td:last-child {
+  min-width: 9rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#optimizer-validation .optimizer-fresh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#optimizer-validation .optimizer-fresh-controls button {
+  min-height: 44px;
+}
+
+#optimizer-validation :is(button, input, select, summary, .optimizer-scroll):focus-visible {
+  outline: 2px solid #086a56;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  #optimizer-validation .optimizer-decision-flow {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  #optimizer-validation .optimizer-decision-flow li + li {
+    border-top: 1px solid var(--optimizer-rule);
+  }
+
+  #optimizer-validation .optimizer-decision-arrow {
+    inset-inline-end: 10px;
+    rotate: 90deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #optimizer-validation :is(#optimizer-run,.optimizer-action-arrow,.optimizer-proof > summary) {
+    transition: none;
+  }
+
+  #optimizer-validation #optimizer-run:not([aria-disabled="true"]):is(:hover,:focus-visible) .optimizer-action-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 540px) {
+  #optimizer-validation {
+    padding: 12px;
+  }
+
+  #optimizer-validation .optimizer-allocation-head h4 {
+    flex-basis: 100%;
+  }
+
+  #optimizer-validation th,
+  #optimizer-validation td {
+    padding: 8px 4px;
+  }
+
+  #optimizer-validation .optimizer-weights th,
+  #optimizer-validation .optimizer-weights td {
+    font-size: .8rem;
+  }
+
+  #optimizer-validation .optimizer-weights {
+    table-layout: fixed;
+  }
+
+  #optimizer-validation .optimizer-weights thead th:nth-child(-n+3) {
+    width: 19%;
+  }
+
+  #optimizer-validation .optimizer-figure {
+    padding: 10px;
+  }
+
+  #optimizer-validation #optimizer-chart-title {
+    flex-basis: 100%;
+  }
+
+  #optimizer-validation .optimizer-session-strip {
+    gap: 2px;
+  }
+}
+
+#optimizer-validation #optimizer-show-allocation {
+  min-height: 44px;
+  margin-top: 5px;
+  border-color: transparent;
+  padding-inline: 0;
+  color: #7f2c24;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#optimizer-validation .optimizer-allocation-chart {
+  scroll-margin-top: 14px;
+  margin: 14px 0 18px;
+  padding: clamp(13px, 2.8vw, 24px);
+  border: 1px solid #384c65;
+  border-radius: 4px;
+  background: #142234;
+  color: #f4f7fc;
+}
+
+#optimizer-validation .optimizer-allocation-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+#optimizer-validation .optimizer-allocation-chart h5 {
+  margin: 0;
+  font: 500 clamp(1.25rem, 2.8vw, 1.8rem)/1.14 "Iowan Old Style",Palatino,Georgia,serif;
+}
+
+#optimizer-validation #optimizer-allocation-note {
+  margin: 4px 0;
+  color: #c8d6e8;
+  font-size: .83rem;
+}
+
+#optimizer-validation #optimizer-replay-allocation {
+  min-height: 44px;
+  border: 1px solid #718499;
+  border-radius: 3px;
+  background: #1d3046;
+  color: #fbfaff;
+  font-size: .84rem;
+}
+
+#optimizer-validation #optimizer-replay-allocation:is(:hover,:focus-visible) {
+  background: #2c435c;
+}
+
+#optimizer-validation .optimizer-allocation-chart :focus-visible {
+  outline: 2px solid #f3c99e;
+  outline-offset: 3px;
+}
+
+#optimizer-validation .optimizer-allocation-plot {
+  --allocation-key-width: 3.4rem;
+  --allocation-number-width: 4.1rem;
+  --allocation-gap: .45rem;
+  margin-top: 14px;
+  font: .8rem/1.3 ui-monospace,monospace;
+}
+
+#optimizer-validation .optimizer-allocation-ticks {
+  position: relative;
+  height: 1.65rem;
+  margin-inline: calc(var(--allocation-key-width) + var(--allocation-gap)) calc(var(--allocation-number-width) + var(--allocation-gap));
+  color: #c8d6e8;
+}
+
+#optimizer-validation .optimizer-allocation-ticks span {
+  position: absolute;
+  left: var(--tick);
+  transform: translateX(-50%);
+}
+
+#optimizer-validation .optimizer-allocation-ticks span:first-child { transform: none; }
+#optimizer-validation .optimizer-allocation-ticks span:last-child { transform: translateX(-100%); }
+
+#optimizer-validation .optimizer-allocation-bars > div {
+  display: grid;
+  grid-template-columns: var(--allocation-key-width) minmax(0, 1fr) var(--allocation-number-width);
+  align-items: center;
+  gap: var(--allocation-gap);
+  min-height: 24px;
+}
+
+#optimizer-validation .optimizer-allocation-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  background: #30445c;
+}
+
+#optimizer-validation .optimizer-allocation-track::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--equal-reference);
+  border-left: 1px dashed #fff1d9;
+}
+
+#optimizer-validation .optimizer-allocation-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--allocation-target));
+  transform-origin: left;
+  background: #9ed4e7;
+}
+
+#optimizer-validation .optimizer-allocation-bar.at-cap { background: #e6b180; }
+#optimizer-validation .optimizer-allocation-bars strong { text-align: right; }
+
+#optimizer-validation .optimizer-allocation-key {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin: .65rem 0 0;
+  color: #d4deed;
+  font: .75rem/1.5 system-ui,sans-serif;
+}
+
+#optimizer-validation .optimizer-allocation-key span {
+  width: 11px;
+  height: 11px;
+  border-right: 1px dashed #fff1d9;
+}
+
+@media (max-width: 420px) {
+  #optimizer-validation .optimizer-allocation-plot {
+    --allocation-key-width: 2.6rem;
+    --allocation-number-width: 3.45rem;
+    --allocation-gap: .3rem;
+    font-size: .71rem;
+  }
+
+  #optimizer-validation .optimizer-allocation-ticks span:nth-last-child(2) { display: none; }
+}
+
+#optimizer-validation .optimizer-fresh-evidence {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--optimizer-rule);
+  border-inline-start: 3px solid var(--optimizer-annotation);
+  background: #faf7ef;
+}
+
+#optimizer-validation .optimizer-fresh-evidence h5 {
+  margin: 0;
+  font: 600 1.18rem/1.3 "Iowan Old Style",Palatino,Georgia,serif;
+}
+
+#optimizer-validation #optimizer-fresh-audit[data-error="true"] {
+  color: #812d28;
+}

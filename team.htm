@@ -1,0 +1,109 @@
+<style>
+body{background:#f2f5f4;color:#153333;max-width:1500px;padding:22px 32px 50px 248px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body>header{padding-bottom:15px;border-color:#d7dfdc}
+#switch{position:fixed;top:0;left:0;bottom:0;overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;margin:0;padding:30px 14px 20px;background:#102e33;width:214px;gap:5px;z-index:10}
+#switch:before{order:-3;content:'A  /  AXIOM';font:600 19px Georgia;letter-spacing:3px;color:#a0f0cf;padding:0 12px 24px}
+#switch:after{content:'LOCAL   /   PAPER ONLY';font:11px system-ui;letter-spacing:1.5px;color:#a7c9c3;margin-top:auto;padding:24px 12px 4px}
+#switch button{flex:0 0 auto;padding:12px;text-align:left;font-size:14px;font-weight:500;background:transparent;color:#c9ddda;border:0;display:flex;align-items:center;gap:11px}
+#switch button:before{content:attr(data-index);font:11px monospace;color:#76aea3}
+#switch button:hover{background:#21464b}
+#switch button[aria-pressed=true]{background:#b4f2da;color:#113736;font-weight:650}
+#switch button[aria-pressed=true]:before{color:#216b60}
+#switch button[data-index="01"]{order:-2}#switch button:nth-child(9){order:-1;margin-bottom:12px}
+#team10{border-radius:0;background:none;border:0;margin:22px 0;padding:0;--gray:#5b716e;--line:#d9e4df;--green:#096a57}
+#team10 *{box-sizing:border-box}
+#team10 h2{font:normal clamp(29px,3vw,39px) Georgia;letter-spacing:-.7px;margin:3px 0}
+#team10 h3{font-size:17px;margin:0 0 9px}
+#team10 p{margin:7px 0;line-height:1.55;font-size:14px}
+#team10 .sub10,#team10 small{font-size:12px;color:var(--gray)}
+#team10 .label10{font-size:11px;font-weight:650;letter-spacing:1.3px;color:var(--green);text-transform:uppercase}
+#team10 .flex10{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#team10 .sp10{justify-content:space-between}
+#team10 .panel10{border-radius:14px;border:1px solid var(--line);background:white;padding:15px;min-width:0;margin-top:12px}
+#team10 .split10{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px}
+#team10 .tiles10{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#team10 .tiles10 strong{display:block;font:normal clamp(20px,2.2vw,29px) Georgia;margin-top:5px}
+#team10 .tiles10 .panel10:first-child{background:#113b3e;color:white;border-color:#113b3e}
+#team10 .tiles10 .panel10:first-child small{color:#aae6d1}
+#team10 button,#team10 select,#team10 input{font:14px inherit;font-family:inherit;font-size:14px;max-width:100%;padding:10px 13px;border:1px solid #bfd2cb;border-radius:8px;background:white;color:#143934}
+#team10 button:hover{background:#e3f6ee}
+#team10 button.primary10{background:#096957;color:white;border-color:#096957;font-weight:600}
+#team10 button:disabled{opacity:.52;cursor:default}
+#team10 button[aria-pressed=true]{background:#e4f6ee;border-color:#69ae99;color:#115948}
+#team10 .cols10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#team10 .role10{padding:16px;border:1px solid #dbe5e1;border-radius:11px;background:#fafcfb;overflow-wrap:anywhere}
+#team10 .role10 h4{margin:6px 0;font-size:15px}
+#team10 .role10.done10{border-top:3px solid #118267;background:#f4fbf7}
+#team10 .role10.wait10{border-color:#af7637}
+#team10 .notice10{padding:10px 13px;background:#fff4df;color:#78501b;border-radius:8px}
+#team10 .memo10{border-left:3px solid #18896e;background:#f3f9f6;padding:9px 14px}
+#team10 #chart10{width:100%;min-height:155px;position:relative}
+#team10 #chart10 svg{display:block;width:100%;height:auto;touch-action:pan-y}
+#team10 .link10{font-size:12px;padding:3px 6px}
+#team10 details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+#team10 .ask10{flex:1;min-width:160px}
+#team10 input[type=checkbox]{width:auto;vertical-align:middle;accent-color:#08795f}
+#team10 label{font-size:13px}
+#team10 #source10{overflow-wrap:anywhere}
+#team10 .pill10{font-size:12px;border-radius:18px;padding:6px 11px;color:#115743;background:#daf3e7}
+@media(max-width:1060px){body{padding:15px 18px 42px}#switch{position:static;width:100%;flex-direction:row;overflow:auto;padding:6px;gap:4px;border-radius:10px;margin:14px 0}#switch:before,#switch:after,#switch button:before{display:none}#switch button{font-size:13px;padding:9px 11px;white-space:nowrap}#switch button:nth-child(9){margin:0}}
+@media(max-width:780px){#team10 .tiles10,#team10 .cols10{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#team10 .split10{grid-template-columns:minmax(0,1fr);gap:0}#team10 .panel10{padding:14px}#team10 .tiles10 .panel10{margin-top:6px}}
+@media(max-width:540px){#team10 .cols10{grid-template-columns:1fr}#team10 .tiles10 strong{font-size:19px}#team10 .tiles10 .panel10{padding:11px}body{padding:12px}}
+@media print{body{padding:0}#switch,#team10 button{display:none!important}}
+#fresh105{font-size:13px;color:#3b605d;background:#e5efeb;border-radius:8px;margin:12px 0;padding:10px 14px}
+#coverage105{padding:16px;background:white;border-radius:12px;border:1px solid #c7d8d4}
+#strip105{display:flex;gap:6px;flex-wrap:wrap}
+#strip105 span{border:1px solid #d2e1db;padding:4px 9px;border-radius:6px;background:white;font-size:12px}
+#strip105 .late105{color:#844715;background:#fff3dd}
+#team10 [data-retry]{float:right;border-color:#74b6a5;color:#096956}
+#team10 .role10{padding:12px;display:flow-root}
+#team10 .role10 p{font-size:13px}
+#past105{white-space:pre-wrap;overflow-wrap:anywhere;max-height:370px;overflow:auto;font:14px/1.55 system-ui}
+#past105:empty{display:none}
+#team10 .split10{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}
+@media(max-width:780px){#team10 .split10{grid-template-columns:minmax(0,1fr)}}
+@media print{#history105{display:none}}
+#eventPanel11 {margin-top:12px}
+.eventMetrics11{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.eventMetrics11>div{padding:12px;background:#edf3f0;border-radius:8px;min-width:0}
+.eventMetrics11 small{display:block;font-size:12px;color:#536e67}
+.eventMetrics11 strong{display:block;font:600 20px Georgia;margin-top:6px;overflow-wrap:anywhere}
+.eventChecks11{padding:10px 12px;border-left:3px solid #087964;background:#f4f8f6;border-radius:5px;margin:10px 0}
+.eventChecks11 ul{padding-left:20px;margin:8px 0;font-size:14px}
+#eventList11{max-width:100%;width:100%}#eventDetail11 p{overflow-wrap:anywhere}
+@media(max-width:540px){.eventMetrics11{grid-template-columns:1fr}}
+</style>
+<section id=team10 hidden>
+<div class="flex10 sp10"><div><div class=label10>Investment research　 /　 Paper account</div><h2>Research desk</h2></div>
+<div class=flex10><select aria-label="Research ticker" id=t10></select><button id=refresh10>Refresh data</button><button class=primary10 id=run10>Run research team</button></div></div>
+<p class=sub10 id=status10 role=status>Reading local account…</p>
+<div id=strip105></div><div id=metrics10 class=tiles10></div>
+<div class=split10>
+<div class=panel10><div class="flex10 sp10"><h3 id=title10>Market comparison</h3><div class=flex10><button id=price10 aria-pressed=true>Stock</button><button id=account10 aria-pressed=false>Account</button></div></div>
+<p class=sub10 id=legend10></p><div id=chart10></div><p class=sub10 id=read10></p></div>
+<div class=panel10><div class="flex10 sp10"><h3>Paper scenario</h3><span class=pill10>Review only</span></div>
+<div class=flex10><label>Target weight <select id=target10><option>1%</option><option>2%</option><option>5%</option><option>10%</option></select></label><label>Cash floor <select id=floor10><option>5%</option><option>10%</option><option>20%</option></select></label></div>
+<p id=plan10></p><p id=gate10></p><button id=review10>Review in Monitor →</button>
+<p class=sub10>Uses available cash after reservations. You must confirm each order separately in Monitor.</p></div>
+</div>
+<div class=panel10 id=eventPanel11>
+<div class="flex10 sp10"><h3>Corporate events</h3><button id=eventSec11>Check SEC in Monitor</button></div>
+<p id=eventCoverage11 class=sub10></p>
+<select id=eventList11 aria-label="Corporate event"></select><div id=eventDetail11></div>
+</div>
+<div class=panel10>
+<div class="flex10 sp10"><h3>Analyst workspace</h3><div class=flex10><button id=stop10 hidden>Stop run</button><button id=save10>Export memo</button></div></div>
+<div class=flex10><input id=query10 class=ask10 aria-label="Research question" maxlength=290 placeholder="Ask about growth, market signals or portfolio exposure"><button id=ask10>Ask local Qwen</button></div>
+<p class=sub10>Four local AI analysts propose qualitative hypotheses. Exact figures remain in the calculated evidence. Python provides two calculated portfolio reviews. Source and format checks do not verify interpretation.</p>
+<p id=answer10 hidden class=memo10></p>
+<div class="flex10 sp10"><p role=status id=progress10></p><label><input type=checkbox id=auto10> Rerun on new evidence while open</label></div>
+<div class=cols10 id=roles10></div>
+<details id=history105><summary>Research history · <span id=count105>local</span></summary><p class=sub10>Last 40 entries per company on this computer. Team runs, retries and assistant answers are saved automatically. Drafts are not an order log.</p>
+<div class=flex10><select id=archive105 aria-label="Saved research"></select><button id=open105>View saved memo</button><button id=download105 disabled>Download saved copy</button></div>
+<p id=historyStatus105 role=status></p><pre id=past105></pre></details>
+<details id=details10><summary>Evidence, sources &amp; dates</summary><div id=source10></div></details>
+<details><summary>What the system checks</summary><p>Annual facts come from the historical SEC snapshot. Market and news checks use the Monitor cache. SEC activity needs a contact email in Monitor. Headlines and filing metadata are leads. Primary excerpts are selected by keyword. Check the full source. AI prose cannot contain numbers; dated evidence supplies the figures. Source and format checks cannot verify meaning or causality. Corporate event extraction recognizes narrowly phrased acquisition disclosures. Other 8-Ks remain review leads. Financing sensitivity uses hypothetical debt shares and interest rates.</p>
+<p>Targets are your hypothetical inputs. The sizing calculation subtracts existing exposure, reserves cash and caps additions at a 10% target. It never sells, overrides a pending order or submits an order. A user can simulate different orders independently in Monitor. A model draft is never approval.</p>
+<p>Performance starts with the first observed Phase 10 account mark. SOXX uses closing prices without dividend adjustments. The app records one mark per observed session with current prices. Lines connect observed dates and may span gaps.</p></details>
+</div>
+</section>

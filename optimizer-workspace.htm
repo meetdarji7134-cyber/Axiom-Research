@@ -1,0 +1,197 @@
+<div id="optimizer-validation">
+  <section id="optimizer-history" class="p12" aria-labelledby="optimizer-title">
+  <div class="optimizer-lead">
+    <div>
+      <h3 id="optimizer-title" tabindex="-1">Historical backtest</h3>
+      <p>Compare weights chosen for lower estimated volatility with equal weight across the same ten stocks.</p>
+    </div>
+    <button id="optimizer-run" type="button" class="go12">Run historical optimizer test <span class="optimizer-action-arrow" aria-hidden="true">→</span></button>
+  </div>
+  <p id="optimizer-notice" class="optimizer-notice">Weights use only data available at each signal. The stock list was chosen with hindsight.</p>
+  <p id="optimizer-status" class="optimizer-status" role="status"></p>
+  <div id="optimizer-results" hidden>
+    <div class="optimizer-findings">
+      <h4 id="optimizer-verdict"></h4>
+      <p id="optimizer-window"></p>
+      <button id="optimizer-show-allocation" type="button">See the allocation <span aria-hidden="true">↓</span></button>
+    </div>
+    <div class="optimizer-scroll" tabindex="0" role="region" aria-label="Historical portfolio comparison">
+      <table class="optimizer-comparison">
+        <thead><tr><th scope="col">Portfolio</th><th scope="col">Total return</th><th scope="col">Annualized volatility</th><th scope="col">Worst drawdown</th><th scope="col">Trading costs</th></tr></thead>
+        <tbody id="optimizer-comparison"></tbody>
+      </table>
+    </div>
+    <figure class="optimizer-figure">
+      <figcaption class="optimizer-figure-head">
+        <span id="optimizer-chart-title">Portfolio value after costs</span>
+        <label for="optimizer-chart-view">Chart view</label>
+        <select id="optimizer-chart-view"><option value="value">Portfolio value</option><option value="risk">Rolling volatility</option></select>
+      </figcaption>
+      <ul class="optimizer-legend" aria-label="Chart series"><li>Minimum variance</li><li>Equal weight</li></ul>
+      <svg class="optimizer-lines" id="optimizer-chart" viewBox="0 0 640 210" role="img" aria-labelledby="optimizer-chart-title" aria-describedby="optimizer-chart-note"></svg>
+      <div id="optimizer-risk-inspect" class="optimizer-risk-inspect" hidden>
+        <label for="optimizer-risk-session">Inspect window ending</label>
+        <input id="optimizer-risk-session" type="range" min="0" max="0" value="0">
+        <output id="optimizer-risk-reading" for="optimizer-risk-session"></output>
+      </div>
+      <p id="optimizer-chart-note"></p>
+    </figure>
+    <details class="optimizer-proof">
+      <summary>Compare year by year</summary>
+      <div class="optimizer-scroll" tabindex="0" role="region" aria-label="Year-by-year evaluation results">
+        <table class="optimizer-comparison">
+          <thead><tr><th scope="col">Year</th><th scope="col">Min variance return</th><th scope="col">Equal weight return</th><th scope="col">Min variance volatility</th><th scope="col">Equal weight volatility</th></tr></thead>
+          <tbody id="optimizer-yearly"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="optimizer-allocation">
+      <div class="optimizer-allocation-head">
+        <h4>Why these weights?</h4>
+        <label for="optimizer-month">Rebalance date</label>
+        <select id="optimizer-month"></select>
+      </div>
+      <ol class="optimizer-decision-flow" id="optimizer-weight-dates" aria-label="How this allocation was made">
+        <li>
+          <span>Signal close</span><strong id="optimizer-signal-date"></strong>
+          <small id="optimizer-signal-inputs"></small><span class="optimizer-decision-arrow" aria-hidden="true">→</span>
+        </li>
+        <li>
+          <span>Minimum variance</span><strong id="optimizer-decision-holdings"></strong>
+          <small id="optimizer-decision-cap"></small><span class="optimizer-decision-arrow" aria-hidden="true">→</span>
+        </li>
+        <li>
+          <span>Execution close</span><strong id="optimizer-fill-date"></strong>
+          <small>Target weights applied</small>
+        </li>
+      </ol>
+      <p id="optimizer-weight-summary" class="optimizer-weight-summary"></p>
+      <section class="optimizer-allocation-chart" aria-labelledby="optimizer-allocation-title">
+        <div class="optimizer-allocation-chart-head">
+          <div>
+            <h5 id="optimizer-allocation-title" tabindex="-1">From equal weight to the optimizer</h5>
+            <p id="optimizer-allocation-note"></p>
+          </div>
+          <button id="optimizer-replay-allocation" type="button" hidden>Replay from equal weight <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="optimizer-allocation-plot" id="optimizer-allocation-plot" aria-hidden="true">
+          <div class="optimizer-allocation-ticks" id="optimizer-allocation-ticks"></div>
+          <div class="optimizer-allocation-bars" id="optimizer-allocation-bars"></div>
+          <p class="optimizer-allocation-key"><span></span> Equal-weight reference <b id="optimizer-allocation-reference"></b></p>
+        </div>
+      </section>
+      <table class="optimizer-weights">
+        <thead><tr><th scope="col">Stock</th><th scope="col">Target</th><th scope="col">Risk share</th><th scope="col">Why this weight?</th></tr></thead>
+        <tbody id="optimizer-weights"></tbody>
+      </table>
+      <p class="optimizer-definition">Risk share shows each stock’s contribution to estimated portfolio variance. A negative share offsets some of the estimated variance.</p>
+    </div>
+    <details class="optimizer-proof">
+      <summary>Test design and sources</summary>
+      <p id="optimizer-proof"></p>
+      <p>Minimum variance uses 126 completed daily returns per rebalance. Axiom reduces the estimated cross-stock co-movement by 20%, leaves individual stock variances unchanged and checks that the resulting weights sum to 100% with a 35% cap and no shorts.</p>
+      <p>Both historical portfolios start at $100,000, rebalance monthly at the next close and pay 5 basis points for each dollar bought or sold. The equal-weight comparison holds the same ten stocks.</p>
+      <p><a href="https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/portfolio-theory/" target="_blank" rel="noopener noreferrer">MIT portfolio theory</a> · <a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/lecture-notes/" target="_blank" rel="noopener noreferrer">MIT time series and volatility</a> · <a href="https://see.stanford.edu/Course/EE364A" target="_blank" rel="noopener noreferrer">Stanford constrained optimization</a></p>
+    </details>
+  </div>
+  </section>
+  <section id="optimizer-fresh" class="p12 optimizer-fresh" aria-labelledby="optimizer-fresh-title" hidden>
+    <div class="optimizer-lead">
+      <div>
+        <h3 id="optimizer-fresh-title">Forward study</h3>
+        <p>21 market closes with locked weights. Compare the optimizer with the same ten stocks at equal weight.</p>
+      </div>
+      <button id="optimizer-open-history" type="button">Go to historical backtest <span aria-hidden="true">↓</span></button>
+    </div>
+    <p id="optimizer-fresh-archive" class="optimizer-dates" hidden><label for="optimizer-fresh-selection">Report</label> <select id="optimizer-fresh-selection"></select></p>
+    <p id="optimizer-fresh-status" role="status" class="optimizer-status"></p>
+    <div id="optimizer-fresh-close-alert" class="optimizer-close-alert" role="alert" aria-atomic="true" hidden>
+      <p><strong id="optimizer-fresh-close-title"></strong></p>
+      <p id="optimizer-fresh-close-detail"></p>
+    </div>
+    <div id="optimizer-fresh-progress" class="optimizer-fresh-progress" hidden>
+      <label for="optimizer-fresh-progress-bar" id="optimizer-fresh-count"></label>
+      <progress id="optimizer-fresh-progress-bar" max="21" value="0"></progress>
+      <div id="optimizer-fresh-sessions" class="optimizer-session-strip" aria-hidden="true"></div>
+    </div>
+    <section id="optimizer-fresh-evidence" class="optimizer-fresh-evidence" aria-labelledby="optimizer-fresh-close-heading" hidden>
+      <h5 id="optimizer-fresh-close-heading"></h5>
+      <p id="optimizer-fresh-latest" class="optimizer-dates"></p>
+      <div class="optimizer-fresh-controls">
+        <button id="optimizer-fresh-show-prices" type="button">Show saved prices</button>
+        <button id="optimizer-fresh-verify" type="button">Verify saved closes</button>
+      </div>
+      <p id="optimizer-fresh-audit" class="optimizer-dates" role="status" hidden></p>
+    </section>
+    <div id="optimizer-fresh-summary" class="g12" hidden></div>
+    <p id="optimizer-fresh-context" class="optimizer-dates" hidden></p>
+    <p id="optimizer-fresh-entry-cash" class="optimizer-dates" hidden></p>
+    <figure id="optimizer-fresh-figure" class="optimizer-figure" hidden>
+      <figcaption id="optimizer-fresh-chart-title">Recorded balances after the entry fee</figcaption>
+      <ul class="optimizer-legend" aria-label="Chart series"><li>Minimum variance</li><li>Equal weight</li></ul>
+      <svg class="optimizer-lines" id="optimizer-fresh-chart" viewBox="0 0 640 210" role="img" aria-labelledby="optimizer-fresh-chart-title" aria-describedby="optimizer-fresh-chart-note"></svg>
+      <p id="optimizer-fresh-chart-note" class="optimizer-dates"></p>
+    </figure>
+    <details id="optimizer-fresh-prices" class="optimizer-proof" hidden>
+      <summary>Inspect saved close prices</summary>
+      <div class="optimizer-figure-head optimizer-receipt-head">
+        <label for="optimizer-fresh-receipt-date">Recorded market session</label>
+        <select id="optimizer-fresh-receipt-date"></select>
+      </div>
+      <p class="optimizer-dates" id="optimizer-fresh-receipt-summary"></p>
+      <p class="optimizer-dates" id="optimizer-fresh-receipt-lock"></p>
+      <div class="optimizer-scroll" id="optimizer-fresh-receipt-region" tabindex="0" role="region" aria-label="Saved closing prices by stock">
+        <table class="optimizer-receipt-prices">
+          <thead><tr><th scope="col">Stock</th><th scope="col">Close (USD)</th><th scope="col" id="optimizer-fresh-receipt-auction">Auction time</th></tr></thead>
+          <tbody id="optimizer-fresh-receipt-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details id="optimizer-fresh-drivers" class="optimizer-proof" hidden>
+      <summary>What drove the gap since entry?</summary>
+      <p id="optimizer-fresh-drivers-note"></p>
+      <div class="optimizer-scroll" tabindex="0" role="region" aria-label="Stock contributions to the portfolio gap">
+        <table class="optimizer-comparison">
+          <thead><tr><th scope="col">Stock</th><th scope="col">Price move</th><th scope="col">Gap contribution</th></tr></thead>
+          <tbody id="optimizer-fresh-driver-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details id="optimizer-fresh-history" class="optimizer-proof" hidden>
+      <summary>Observed balances by market session</summary>
+      <div class="optimizer-scroll" tabindex="0" role="region" aria-label="Observed portfolio values and price feeds">
+        <table class="optimizer-comparison optimizer-forward-balances">
+          <thead><tr><th scope="col">Market session</th><th scope="col">Minimum variance</th><th scope="col">Equal weight</th><th scope="col">Return gap</th><th scope="col">Price feed</th></tr></thead>
+          <tbody id="optimizer-fresh-observations"></tbody>
+        </table>
+      </div>
+    </details>
+    <p id="optimizer-fresh-cutoff" class="optimizer-dates"></p>
+    <details id="optimizer-fresh-plan" class="optimizer-proof">
+      <summary>Review the starting weights</summary>
+      <p id="optimizer-fresh-registered" hidden></p>
+      <p id="optimizer-fresh-dated-spec"></p>
+      <p id="optimizer-fresh-weights"></p>
+    </details>
+    <div id="optimizer-fresh-controls" class="optimizer-fresh-controls">
+      <button id="optimizer-fresh-register" type="button" class="go12">Register optimizer study</button>
+      <button id="optimizer-fresh-read" type="button">Refresh report</button>
+      <button id="optimizer-fresh-export" type="button" disabled>Export study</button>
+    </div>
+    <p id="optimizer-fresh-sync" class="optimizer-status" hidden></p>
+    <p id="optimizer-fresh-collector" class="optimizer-status" hidden></p>
+    <p id="optimizer-fresh-independent" class="optimizer-status" role="status" hidden></p>
+    <details id="optimizer-fresh-feed-setup" class="optimizer-proof" hidden>
+      <summary id="optimizer-fresh-feed-label">Set up Alpaca backup</summary>
+      <p>Enter the key ID and secret from the API Keys card on your <a href="https://app.alpaca.markets/paper/dashboard/overview" target="_blank" rel="noopener noreferrer">Alpaca Paper Trading dashboard</a>.</p>
+      <form id="optimizer-fresh-feed-form" method="post" action="/optimizer-feed" autocomplete="off" class="optimizer-feed-form">
+        <label for="optimizer-fresh-feed-key">API key ID</label>
+        <input id="optimizer-fresh-feed-key" type="text" autocapitalize="none" spellcheck="false" required maxlength="256">
+        <label for="optimizer-fresh-feed-secret">API secret key</label>
+        <input id="optimizer-fresh-feed-secret" type="password" autocomplete="off" required maxlength="256">
+        <button id="optimizer-fresh-feed-connect" type="submit">Connect Alpaca</button>
+      </form>
+      <p id="optimizer-fresh-feed-result" class="optimizer-status" role="status" hidden></p>
+    </details>
+  </section>
+</div>

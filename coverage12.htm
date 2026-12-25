@@ -1,0 +1,97 @@
+<style>
+#explore12,#validation12{margin:20px 0;padding:0;background:none;border:0}
+.p12{
+  background:#fff;border:1px solid var(--axiom-rule,#d8ded8);border-radius:5px;
+  padding:clamp(15px,2.25vw,23px);margin:14px 0;min-width:0;
+}
+.banner12{
+  background:var(--axiom-hero,#10232b);color:white;border:1px solid #29454c;
+  border-radius:5px;padding:clamp(21px,3.6vw,38px);
+}
+.banner12::before{
+  content:"";display:block;width:30px;height:2px;margin-bottom:13px;
+  border-radius:1px;background:var(--axiom-amber,#c18a55);
+}
+.banner12 h2{font:normal clamp(32px,4.1vw,51px)/1.04 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 10px;color:#fffbf4;letter-spacing:-.025em}
+.banner12 p{max-width:65ch;color:#e2e7ef;margin:0;line-height:1.55}
+.s12{color:#496360;font-size:13px;line-height:1.5}
+.g12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.g12>div{
+  background:#f1f5f1;padding:13px 14px;border:1px solid #e3ebe3;
+  border-radius:8px;overflow-wrap:anywhere;
+}
+.g12 strong{display:block;font:normal clamp(19px,2.6vw,27px)/1.15 Georgia,serif;margin-top:5px}
+#tiles12{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+#tiles12 small{font-size:12px;line-height:1.25;display:block}
+#company12{margin-bottom:4px;font:normal clamp(24px,3.3vw,40px)/1.14 Georgia,serif;color:#10232b}
+#source12{margin-top:0}
+#results12>.p12:first-child{border-top:2px solid #32816f}
+.flex12{display:flex;flex-wrap:wrap;align-items:end;gap:9px}
+.flex12 label{display:flex;flex-direction:column;gap:5px;min-width:120px;max-width:100%}
+.flex12 input{min-height:44px;max-width:100%;padding:9px 12px;border:1px solid #bacdc6;border-radius:8px;font:inherit}
+.p12 button{
+  min-height:44px;border:1px solid #becdc6;border-radius:8px;padding:9px 13px;
+  color:#17463d;background:#fff;font-weight:630;
+}
+.p12 button:hover:not(:disabled){border-color:#7faaa1;background:#edf6f1}
+.p12 .go12,#explore12 #load12{background:#146050;border-color:#146050;color:#fff;font-weight:670}
+.p12 .go12:hover:not(:disabled),#explore12 #load12:hover:not(:disabled){background:#17473f;border-color:#17473f}
+.p12 button:disabled{opacity:.55;cursor:not-allowed}
+.p12 :is(button,input,select,summary,a):focus-visible{outline:2px solid #267760;outline-offset:2px}
+#explore12 #quick12{gap:6px}
+#explore12 #quick12 button{
+  min-height:40px;padding:6px 10px;border-color:#d7e2db;background:#f3f6f2;
+  font-size:12px;font-variant-numeric:tabular-nums;
+}
+#explore12 #quick12 button:hover:not(:disabled){border-color:#81aaa0;background:#e0f0e8}
+:is(#load12,#walk12)::after{
+  content:"";display:inline-block;width:12px;height:12px;margin-inline-start:8px;
+  vertical-align:-1px;background:currentColor;
+  clip-path:polygon(0 45%,73% 45%,45% 16%,53% 8%,100% 50%,53% 92%,45% 84%,73% 55%,0 55%);
+}
+.scroll12{overflow:auto;scrollbar-color:#91b2a6 #f2f5f0}
+.scroll12 table{white-space:nowrap;width:100%;font-size:13px}
+.scroll12 th{background:#f1f5f1;color:#3c5854}
+.scroll12 tbody tr:hover td{background:#f4f8f5}
+.p12 details{border-top:1px solid #dde5e1;padding:10px 0}
+.p12 summary{cursor:pointer;font-weight:650}
+.p12 a{color:#0d6e5f;overflow-wrap:anywhere;text-underline-offset:3px}
+.p12 p{line-height:1.5}
+.warn12{color:#83531e;background:#fff0d7;padding:9px;border-radius:7px}
+#explore12 [hidden],#validation12 [hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+  .p12 button{transition:background-color 160ms ease,border-color 160ms ease}
+  :is(#load12,#walk12)::after{transition:transform 185ms cubic-bezier(.2,.7,.32,1)}
+  :is(#load12,#walk12):is(:hover,:focus-visible):not(:disabled)::after{transform:translateX(3px)}
+}
+@media(max-width:700px){
+  .g12,#tiles12{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g12>div{padding:10px}
+}
+</style>
+<section id=explore12 hidden>
+<div class=banner12><h2>Company explorer</h2><p id=exploreabout12>Start with a company. Check what it reported and which filing supports each number.</p></div>
+<div class=p12>
+<div class=flex12><label>Stock ticker<input id=symbol12 value=AMD maxlength=12 aria-label="Explore ticker" autocomplete=off></label><button id=load12>Open company</button></div>
+<p id=state12 role=status></p>
+<div class=flex12 id=quick12></div>
+<details id=liveexplore12><summary>Refresh data or look up another issuer</summary>
+<div class=flex12><label>SEC contact email<input id=email12 type=email placeholder="Email for SEC only" autocomplete=off></label><button id=fetch12 class=go12>Fetch SEC + market data</button></div>
+<p class=s12>The SEC requires a contact email. Axiom sends it in the SEC request header and downloads data when you click Fetch.</p></details>
+</div>
+<div id=results12 hidden>
+<div class=p12><h2 id=company12></h2><p id=source12 class=s12></p><div class=g12 id=tiles12></div><p id=priceprovenance121 class=s12></p><button id=export12>Export evidence JSON</button></div>
+<div class=p12><h3>Original annual financials</h3><p class=s12>USD millions except EPS and percentages. Original 10-K accession, exact fiscal period and unit; missing or conflicting values are withheld. Only recent SEC submission history is considered.</p><div class=scroll12 id=annual12></div><details><summary>Metric provenance and tags</summary><div id=provenance12></div></details></div>
+<details class=p12><summary>Cash-flow sensitivity</summary><p class=s12>Explore how growth and discount-rate assumptions change the present value of the latest reported operating cash flow less capital spending. The calculation uses one annual cash-flow input and excludes debt, dilution and financing.</p><div class=flex12><label>Hypothetical annual growth (%)<input id=growth12 type=number min=-25 max=25 step=1 value=3></label><label>Discount rate (%)<input id=rate12 type=number min=5 max=30 step=.5 value=10></label><label>Terminal growth (%)<input id=term12 type=number min=0 max=4 step=.5 value=2></label></div><p id=value12></p></details>
+<div class=p12><h3>Recent SEC filings and excerpts</h3><p class=s12 id=filingsnote12>When Axiom can access a primary document, it shows short excerpts as research leads. Open the original for context.</p><div id=filings12></div></div>
+<div class=p12 id=askpanel12><h3>Ask the local research analyst</h3><p class=s12>The model uses this company’s cached evidence to suggest a research question or hypothesis. Axiom calculates the financial figures above.</p><div class=flex12><label style="flex:1">Research question<input id=question12 maxlength=300 placeholder="What could explain the margin trend?"></label><button id=askexplore12 class=go12>Ask local Qwen</button></div><p role=status id=replyexplore12></p><details id=aiinputs12 hidden><summary>Evidence supplied to the model</summary><div id=packet12></div></details></div><div class=p12 id=newspanel12 hidden><h3>Recent market headlines</h3><p class=s12>Headlines are leads for further review.</p><div id=news12></div></div>
+</div>
+<div class=p12><h3>Coverage policy</h3><p>Exact SEC ticker matches only. Annual US-GAAP / USD metrics may be unavailable for foreign issuers, ETFs, companies with custom tags, newly listed firms or non-US-dollar statements. Listing access does not establish historical coverage. The five-stock legacy lab and ten-stock simulation retain their frozen scope; new symbols cannot enter those simulations or the paper ledger automatically.</p></div>
+</section>
+<section id=validation12 hidden>
+<div class=banner12><h2 id=validation-title12 tabindex=-1>Research validation</h2><p>Compare a retrospective test with a study registered before collecting new prices.</p></div>
+<!-- optimizer-workspace -->
+<div class=p12><h3>Walk-forward selection challenge</h3><p>Use the prior year’s net returns to choose a rule, then test it in the next year with fresh cash. Compare it with all ten stocks and with SOXX. This replays historical data. The candidate rules and the ten-stock list were chosen with hindsight.</p><button class=go12 id=walk12>Run annual walk-forward</button><div id=walkout12 class=scroll12></div><p id=walknote12 class=s12></p></div>
+<div class=p12><h3>Forward study vs. SOXX</h3><p>Compare a ten-stock basket with SOXX across 21 observed market sessions. The basket starts equally weighted and holds its positions. Each paper account starts with $100,000 and includes a 5 basis point entry cost. Returns are based on prices and exclude dividends.</p><p class=warn12 id=forwardrun12>Register before the next trading session. Keep Axiom running and refresh after every completed session. A missed date, split, revised close or unavailable price halts or prevents the study.</p><div class=flex12 id=forwardcontrols12><button class=go12 id=register12>Register forward study</button><button id=readforward12>Read study</button><button id=exportforward12 disabled>Export study JSON</button></div><p id=forwardstate12 role=status></p><div id=forwardstats12 class=g12></div><details id=forwarddetail12><summary>Frozen specification and observed marks</summary><p id=hash12 class=s12 style="overflow-wrap:anywhere"></p><div id=forwardtable12 class=scroll12></div></details></div>
+<div class=p12><h3>Independent price cross-check</h3><p>Import a CSV from a separate data provider. Axiom compares consecutive overlapping adjusted-close returns with the bundled snapshot. It does not replace prices or claim verification when coverage is incomplete.</p><label>CSV with date,ticker,adjusted_close <input id=comparefile12 type=file accept=".csv,text/csv"></label><p class=s12>Use YYYY-MM-DD, exact snapshot ticker and positive adjusted close in USD. Header required. Max 2 MB. Use a source that applies consistent split and dividend adjustments; vendor methodology may explain differences.</p><p id=comparestatus12 role=status></p><div class=scroll12 id=compareresults12></div></div><div class=p12><h3>Remaining research limitations</h3><ul><li>Surviving-company universe; no historical constituent and delisted-security reconstruction.</li><li>Historical price-vendor adjustments remain unverified. The optional Alpaca backup covers the optimizer’s forward study.</li><li>Simulated close fills, fractional shares, estimated costs, no market impact.</li><li>Local AI output remains qualitative research hypotheses; factual figures are separate. Citation and formatting checks do not establish truth.</li></ul></div>
+</section>

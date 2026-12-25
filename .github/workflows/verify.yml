@@ -1,0 +1,87 @@
+name: Verify Axiom
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release-checks:
+    name: Release checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out Axiom
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.13.1"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked Python wheels
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-dev.lock
+      - name: Generate synthetic market input
+        run: python ci/generate_fixtures.py
+      - name: Build and verify the core app
+        run: bash verify.sh core
+      - name: Install locked browser test dependencies
+        run: npm ci --ignore-scripts
+      - name: Install Chromium headless shell
+        run: npm exec -- playwright install --with-deps --only-shell chromium
+      - name: Verify browser workflows
+        run: bash verify.sh browser
+      - name: Check offline demo provenance
+        run: |
+          python ci/generate_fixtures.py
+          python - <<'PY'
+          from pathlib import Path
+
+          import Axiom_125 as app
+
+          page = Path('Axiom_125.html').read_bytes()
+          if app.DATA_FIXTURE12 != 'synthetic-market-v1' or page != app.PAGE:
+              raise SystemExit('The offline demo must match the synthetic launcher build.')
+          for name, variable in [('history.json', b'history5'), ('snapshot.json', b'source55')]:
+              if b'const ' + variable + b'=' + Path(name).read_bytes() not in page:
+                  raise SystemExit(f'The offline demo failed its input check for {name}.')
+          if b'Synthetic market data.' not in page:
+              raise SystemExit('The offline demo must display its synthetic data label.')
+          PY
+      - name: Attach verified offline demo
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: axiom-offline-demo
+          path: |
+            Axiom_125.html
+            site/index.html
+            site/landing.css
+            site/landing.js
+            site/stress-preview.jpg
+            vendor/ola/ola.min.js
+            vendor/ola/LICENSE
+          if-no-files-found: error
+          retention-days: 14

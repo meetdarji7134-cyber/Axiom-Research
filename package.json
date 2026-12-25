@@ -1,0 +1,10 @@
+{
+  "name": "axiom-release-checks",
+  "private": true,
+  "scripts": {
+    "test:browser": "node test_forward_report.cjs Axiom_125.html && node test_stress_browser.cjs Axiom_125.html && node test_design_browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

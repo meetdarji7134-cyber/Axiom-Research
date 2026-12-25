@@ -1,0 +1,62 @@
+<style>
+#desk9{color:#11393d;--sea:#087865}
+#desk9 .hero9{background:#10363d;color:white;border-radius:16px;padding:22px}
+#desk9 h2{font:normal clamp(26px,3vw,36px) Georgia;margin:5px 0}
+#desk9 h3{font-size:18px;margin:0 0 9px}
+#desk9 .hero9 small{color:#98e6cb;letter-spacing:1px}
+#desk9 .hero9 p{color:#d1ebe6}
+#desk9 .rail9{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid #436166;padding-top:15px;margin-top:15px}
+#desk9 .rail9 strong{display:block;font:normal clamp(20px,2.4vw,29px) Georgia}
+#desk9 .card9{margin-top:14px;padding:18px;border:1px solid #dbe3df;border-radius:14px;background:white;min-width:0}
+#desk9 .grid9{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+#desk9 .line9{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#desk9 .space9{justify-content:space-between}
+#desk9 input:not([type=checkbox]),#desk9 select,#desk9 button{font:inherit;font-size:14px;border:1px solid #c7d6d1;border-radius:8px;padding:9px;color:#15393d;background:white;max-width:100%}
+#desk9 button:hover{background:#def5ee}
+#desk9 button:disabled{opacity:.6;cursor:default}
+#desk9 button.go9{background:#096957;color:white;border:0;font-weight:600;padding:10px 14px}
+#desk9 button#refresh9{background:#99e6c8;color:#11393d}
+#desk9 button.tick9{padding:4px 6px;font-size:13px;font-weight:bold}
+#desk9 button.sel9{background:#10363d;color:white}
+#desk9 p,#desk9 label,#desk9 details{font-size:14px;margin:9px 0}
+#desk9 .sub9,#desk9 small{font-size:12px;color:#546d6e}
+#desk9 .scroll9{overflow:auto}
+#desk9 table{font-size:13px;width:100%;white-space:nowrap;border-collapse:collapse}
+#desk9 td,#desk9 th{border-bottom:1px solid #e6ebe7;text-align:right;padding:8px 5px}
+#desk9 th{font-size:12px;color:#576968}
+#desk9 td:first-child,#desk9 th:first-child{text-align:left;position:static;background:inherit}
+#desk9 .up9{color:#087561}
+#desk9 .down9{color:#a44e20}
+#desk9 .alert9{color:#7d431a;background:#fff4e4;border-radius:8px;padding:10px}
+#desk9 .lead9{background:#eff8f4;border-left:3px solid var(--sea);padding:10px}
+#desk9 summary{font-weight:600;cursor:pointer}
+#desk9 input[type=number]{width:115px}
+#desk9 .item9{border-top:1px solid #e1e9e5;padding-top:8px;font-size:13px}
+#desk9 .item9 a{display:block;overflow-wrap:anywhere}
+#desk9 .hero9 label{font-size:13px}
+#desk9 input[type=checkbox]{width:auto;accent-color:#139977;vertical-align:middle}
+@media(max-width:920px){#desk9 .grid9{grid-template-columns:1fr;gap:0}#desk9 .rail9{grid-template-columns:1fr 1fr}#desk9 .hero9,#desk9 .card9{padding:14px}}
+</style>
+<section id=desk9 hidden>
+<div class=hero9>
+<div class="line9 space9"><div><small>SEMICONDUCTORS　 /　 DAILY CLOSE</small><h2>Market monitor</h2></div><div class=line9><label><input type=checkbox id=auto9 checked> Every 30 min</label><button class=go9 id=refresh9>Refresh feeds</button></div></div>
+<p role=status id=status9>Opening local account…</p><div class=rail9 id=metrics9></div>
+</div>
+<div class=grid9>
+<div class=card9><div class="line9 space9"><h3>Watchlist</h3><small id=asof9></small></div><div id=watch9 class=scroll9></div>
+<p class=sub9>Choose a ticker for headlines and filings. Charts show recent daily closes. SOXX is the comparison ETF.</p>
+<details><summary>Feed status &amp; timing</summary><div id=health9></div>
+<p>Yahoo Finance daily USD prices and RSS are best effort for personal research. The app screens for completed closes after 5 pm New York time on weekdays. Holidays can delay the next eligible quote. Refresh runs while this page stays open and awake. Browser timers can be delayed. Cached records retain their dates.</p></details></div>
+<div><div class=card9><div class="line9 space9"><h3 id=focus9>Company brief</h3><select aria-label="Research company" id=ticker9></select></div>
+<div id=brief9></div><div class=line9><button id=ask9 class=go9>Ask local Qwen</button><button id=save9>Save daily brief</button></div>
+<p id=reply9 role=status></p><details><summary>Check AI inputs</summary><div id=inputs9></div></details></div>
+<div class=card9><h3>Company news</h3><div id=news9></div><p class=sub9>Headlines may cover several companies. Verify the article before relying on it.</p></div></div></div>
+<div class=card9><div class="line9 space9"><h3 id=sectitle9>SEC activity</h3><div class=line9><input id=email9 aria-label="SEC contact email" placeholder="Contact email for SEC" type=email maxlength=120><button id=sec9>Check SEC</button></div></div>
+<p class=sub9>Optional. For submissions and primary filing text, after you click Check SEC, your contact email goes to SEC EDGAR in the request header for the selected company, including automatic checks while enabled. Axiom does not save your email. Clear the field to stop SEC checks.</p><div id=secfeed9></div><div id=scan105></div></div>
+<div class=card9><div class="line9 space9"><h3>Paper account · simulated only</h3><button id=ledger9>Export ledger</button></div>
+<p id=cash9></p><div class=scroll9 id=hold9></div>
+<div class=line9><label>Company <select id=trade9></select></label><label>Buy budget $ <input type=number min=1 step=.01 id=amount9 value=1000></label><button class=go9 id=buy9>Queue buy</button><button id=sell9>Queue full sale</button></div>
+<p id=order9 role=status></p><div class=scroll9 id=trades9></div>
+<details><summary>How simulated orders work</summary><p>Starts with $100,000 cash. A refresh fills each order at the next scheduled regular-session close strictly after its New York order date. Fractional shares and 5 basis points per side. A buy budget includes fees. No dividends, interest, tax, short selling or broker connection. A missing scheduled bar or intervening split can prevent a fill. Orders expire rather than substitute a later close. The bundled 2026–28 holiday calendar requires an update for later dates or unexpected exchange closures.</p>
+<p>Split handling depends on the provider. If a holding falls outside the recent history without a refresh, valuation is suspended. Keep the account updated. The database lives in ~/.axiom/monitor.sqlite and is separate from historical replays. Other tabs use fixed snapshots.</p></details>
+</div></section>

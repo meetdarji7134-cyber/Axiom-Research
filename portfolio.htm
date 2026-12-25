@@ -1,0 +1,66 @@
+<style>
+#pm7{font-variant-numeric:tabular-nums;color:#10363d}
+#pm7 .box7{background:white;border:1px solid #dbe3df;border-radius:14px;padding:20px;margin:14px 0;min-width:0}
+#pm7 .top7{background:#10363d;color:white;border-radius:16px;padding:24px}
+#pm7 .top7 small,#pm7 .top7 p{color:#b4e2d8}
+#pm7 h2{font:normal clamp(26px,3vw,36px) Georgia;margin:9px 0}
+#pm7 h3{font-size:19px;margin:0 0 12px}
+#pm7 p,#pm7 details{font-size:14px;line-height:1.5;margin:10px 0}
+#pm7 .rail7{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 2px}
+#pm7 .rail7 strong{display:block;font:normal clamp(20px,2.4vw,30px) Georgia;margin-top:5px}
+#pm7 .line7{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#pm7 .line7 label{display:grid;gap:5px;font-size:13px;flex:auto}
+#pm7 select,#pm7 button{font:inherit;font-size:14px;border-radius:8px;border:1px solid #c4d6d0;background:white;padding:10px;color:#12383d;min-width:0}
+#pm7 button:hover{background:#dcf5ec}#pm7 button.main7{background:#096b5b;color:white;border-color:#096b5b;font-weight:bold}
+#pm7 button:disabled{opacity:.5;cursor:default}
+#pm7 textarea{box-sizing:border-box;display:block;width:100%;font:inherit;padding:12px;border:1px solid #c4d6d0;border-radius:8px;margin:12px 0}
+#pm7 .scroll7{overflow:auto}
+#pm7 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}
+#pm7 td,#pm7 th{padding:10px 7px;text-align:right;border-bottom:1px solid #e7eeeb}
+#pm7 th{color:#546d6c;font-size:12px;font-weight:500}
+#pm7 td:first-child,#pm7 th:first-child{text-align:left;position:static;background:inherit;color:#10363d}
+#pm7 .pick7{background:#f0f9f5}
+#pm7 .meter7{display:inline-block;width:62px;height:6px;background:#d9e9e3;border-radius:4px;overflow:hidden;margin-right:8px}
+#pm7 .meter7 i{background:#16806e;height:100%;display:block}
+#pm7 .warn7{background:#fff4e0;color:#784314;border-radius:8px;padding:12px}
+#pm7 summary{cursor:pointer;font-weight:600}
+#pm7 .pair7{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+#pm7 .pair7 .box7{margin:0}
+#pm7 [hidden]{display:none!important}
+@media(max-width:760px){#pm7 .rail7{grid-template-columns:1fr 1fr}#pm7 .pair7{grid-template-columns:1fr}#pm7 .box7,#pm7 .top7{padding:14px}}
+</style>
+<section id=pm7 hidden>
+<div class=top7><small>PORTFOLIO MANAGER　 /　 HISTORICAL SIMULATION</small>
+<h2>Semiconductor portfolio</h2><p id=date7></p><div class=rail7 id=kpi7></div></div>
+<div class=box7><div class=line7><label>Start month<select id=start7></select></label><button id=new7>New replay</button><button id=save7>Save session</button><button id=load7>Open session</button><input type=file hidden id=file7 accept=".json"><button id=csv7>Trades CSV</button></div>
+<p id=msg7 role=status>Start with $100,000. Save a session before closing to keep your decisions.</p>
+<div id=plot7></div></div>
+<div id=next7>
+<div class=box7><h3 id=title7></h3><div class=line7>
+<label>Holdings<select id=count7><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label>
+<label>Sizing<select id=mode7><option value=risk>Score ÷ risk</option><option value=equal>Equal weight</option></select></label>
+<label>Position cap<select id=cap7><option>15</option><option selected>25</option><option>35</option><option>50</option></select></label>
+<label>Cash floor<select id=cash7><option>0</option><option selected>5</option><option>10</option><option>20</option><option>50</option><option>100</option></select></label>
+</div>
+<p id=risk7></p>
+<div id=targets7></div>
+<div class=scroll7><table><thead><tr><th>Stock</th><th>Score / 100</th><th>Earnings yield</th><th>Cash quality</th><th>Profitability</th><th>Volatility</th><th>Held</th><th>Target</th><th>Est. USD</th></tr></thead><tbody id=rows7></tbody></table></div>
+<details><summary>How are scores and allocations calculated?</summary>
+<p>The score averages three percentile ranks among ten stocks. Earnings yield uses split-adjusted annual diluted EPS divided by the signal price. Cash quality uses operating cash flow minus net income, divided by assets. Profitability uses operating income divided by assets. Higher ranks score better. A high score is a relative ranking, not a probability of profit. Ties follow the dataset order.</p>
+<p>Score ÷ risk uses (score + 10) divided by annualized volatility for each selected stock. Weight above the cap flows to the other selected stocks. Unallocated money stays in cash. The risk estimate uses 126 daily returns, with off-diagonal covariances reduced by 20%. Target dollars use current wealth before price moves and costs.</p><div id=filings7></div></details></div>
+<div class=pair7>
+<div class=box7><h3>Risk review</h3><div id=flags7></div><button id=ai7>Ask local Qwen</button><p id=response7 aria-live=polite></p><details><summary>Review the model inputs</summary><div id=inputs7></div></details></div>
+<div class=box7><h3>Record your decision</h3><label for=note7>What could change your view?</label><textarea id=note7 rows=3 maxlength=800 placeholder="Write your thesis before revealing the next month."></textarea>
+<div class=line7><button class=main7 id=step7>Apply &amp; advance one month</button><button id=run7>Replay remaining months</button></div>
+<p>Replay keeps these settings and recalculates weights monthly. Notes and AI reviews apply only to this decision.</p></div></div></div>
+<div class=box7><h3>Decision history</h3><div id=log7></div></div>
+<details class=box7><summary>Data, timing and limitations</summary>
+<p>Fixed sample of ten semiconductor stocks selected with hindsight. The engine uses annual SEC filings available before each signal and historical adjusted prices from the Factor lab snapshot. It excludes later Committee material. The next session’s close sets simulated fills. Fractional exposures, zero cash yield, 5 basis points per side, no taxes or final liquidation. SOXX enters at the same first close and holds. The cap applies at each rebalance and weights can drift afterward.</p>
+<p>Local AI can challenge the proposal but cannot change allocations. Its training may include later events. Treat its comments as hypotheses. No live prices, orders or brokerage connection. Session files contain your notes in plain text.</p></details>
+</section>
+<style>
+#targets7{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#targets7 span{background:#e8f5ef;color:#104c44;padding:7px 10px;border-radius:6px;font-size:13px}
+#targets7 span:last-child{background:#f1f2ed;color:#465551}
+@media(max-width:850px){#pm7 td:first-child,#pm7 th:first-child{position:sticky;z-index:2;left:0;background:#fff}}
+</style>

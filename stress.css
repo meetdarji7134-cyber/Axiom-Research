@@ -1,0 +1,669 @@
+#stress {
+  --stress-ink: #14383b;
+  --stress-muted: #42615c;
+  --stress-border: #cee0d6;
+  --stress-soft: #f1f7f3;
+  --stress-accent: #087157;
+  --stress-negative: #a95034;
+  --stress-positive: #177460;
+  --stress-crossing: #637b78;
+  --stress-space: clamp(14px, 2vw, 24px);
+  margin: 18px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--stress-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+#stress [hidden] {
+  display: none;
+}
+
+#stress h2,
+#stress h3,
+#stress p {
+  margin: 0;
+}
+
+#stress h3 {
+  font: normal clamp(19px, 2vw, 24px)/1.2 Georgia, serif;
+}
+
+#stress .stress-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 28px;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: clamp(20px, 4vw, 34px);
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(114deg,#132931,#164047);
+  color: #fff;
+  letter-spacing: normal;
+}
+
+#stress .stress-hero h2 {
+  font: normal clamp(29px, 3.6vw, 44px)/1.1 Georgia, serif;
+}
+
+#stress .stress-hero p {
+  max-width: 52ch;
+  color: #e2f3e9;
+  font-size: 15px;
+  margin-top: 9px;
+}
+
+#stress .stress-hero .stress-setup {
+  color: #d3e9df;
+  font-size: 14px;
+}
+
+#stress .stress-hero .stress-sample {
+  max-width: 36ch;
+  border-inline-start: 2px solid #90d7be;
+  padding-inline-start: 13px;
+  color: #dbefe5;
+  font-size: 13px;
+}
+
+#stress .stress-card,
+#stress .stress-form {
+  min-width: 0;
+  margin: 0;
+  padding: 18px var(--stress-space);
+  border: 1px solid var(--stress-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+#stress .stress-form {
+  margin-top: 14px;
+}
+
+#stress .stress-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+#stress .stress-fields label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  align-content: start;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+#stress .stress-fields select,
+#stress .stress-fields input,
+#stress .stress-run,
+#stress .stress-export {
+  box-sizing: border-box;
+  min-height: 42px;
+  font: inherit;
+  border: 1px solid #a7c5b8;
+  border-radius: 8px;
+}
+
+#stress .stress-fields select,
+#stress .stress-fields input {
+  max-width: 100%;
+  width: 100%;
+  color: var(--stress-ink);
+  background: #fff;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px;
+}
+
+#stress .stress-fields select,
+#stress .stress-run,
+#stress .stress-export {
+  cursor: pointer;
+}
+
+#stress .stress-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+#stress .stress-form-footer p,
+#stress .stress-muted {
+  color: var(--stress-muted);
+  font-size: 13px;
+}
+
+#stress .stress-run {
+  display: inline-flex;
+  align-items: center;
+  gap: .8em;
+  flex: 0 0 auto;
+  padding: 8px 15px;
+  color: #fff;
+  background: var(--stress-accent);
+  border-color: var(--stress-accent);
+  font-weight: 680;
+  font-size: 14px;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#stress .stress-run:not([aria-disabled="true"]):is(:hover,:focus-visible) {
+  background: #0a523f;
+  border-color: #0a523f;
+  box-shadow: 0 4px 12px #103a3226;
+}
+
+#stress .stress-action-arrow {
+  color: #baf2db;
+  font-size: 1.2em;
+  transition: transform 220ms cubic-bezier(.22,.68,.35,1);
+}
+
+#stress .stress-run:not([aria-disabled="true"]):is(:hover,:focus-visible) .stress-action-arrow {
+  transform: translateX(3px);
+}
+
+#stress .stress-run[aria-disabled="true"] {
+  cursor: wait;
+  opacity: .7;
+}
+
+#stress :is(button, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid #116854;
+  outline-offset: 3px;
+}
+
+#stress .stress-status {
+  min-height: 1.45em;
+  color: var(--stress-muted);
+  font-size: 13px;
+  margin: 9px 2px;
+}
+
+#stress .stress-status[data-state="error"] {
+  color: #8b3927;
+  font-weight: 650;
+}
+
+#stress .stress-summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  border: 1px solid var(--stress-border);
+  border-radius: 10px;
+  background: linear-gradient(125deg,#e8f4ee,#f6f8f5 78%);
+  margin: 0;
+  padding: 15px var(--stress-space) 10px;
+}
+
+#stress .stress-summary::after {
+  position: absolute;
+  inset: 0 var(--stress-space) auto;
+  height: 2px;
+  background: linear-gradient(90deg,#32967c,#be9c6a 70%,transparent);
+  content: '';
+  pointer-events: none;
+  transform-origin: left;
+}
+
+#stress-results:not([hidden]) .stress-summary::after {
+  animation: stress-result-rule 330ms cubic-bezier(.22,.68,.35,1) both;
+}
+
+@keyframes stress-result-rule {
+  from { transform: scaleX(.05); opacity: .4; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+#stress .stress-stat {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#stress .stress-stat p {
+  font-weight: 620;
+  font-size: 14px;
+  max-width: 34ch;
+}
+
+#stress .stress-stat strong {
+  margin-top: auto;
+  color: var(--stress-accent);
+  font: normal clamp(30px, 4vw, 47px)/1.03 Georgia, serif;
+}
+
+#stress .stress-summary-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px 14px;
+  padding-top: 9px;
+  margin-top: 10px;
+  border-top: 1px solid var(--stress-border);
+}
+
+#stress .stress-scenario {
+  color: var(--stress-muted);
+  font-size: 13px;
+}
+
+#stress .stress-scenario + .stress-scenario {
+  margin-top: 4px;
+}
+
+#stress .stress-export {
+  min-height: 42px;
+  padding: 6px 12px;
+  background: #fff;
+  color: var(--stress-ink);
+  font-weight: 620;
+  font-size: 13px;
+}
+
+#stress .stress-export:hover {
+  background: #e0f0e7;
+}
+
+#stress .stress-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+#stress .stress-card p {
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+#stress .stress-card .stress-muted {
+  font-size: 13px;
+}
+
+#stress .stress-figure {
+  margin: 26px 0 0;
+}
+
+#stress .stress-plot {
+  position: relative;
+  height: clamp(134px, 20vw, 196px);
+  padding-inline: 0;
+  border-bottom: 1px solid #7a9990;
+  background: repeating-linear-gradient(0deg, transparent 0 calc(25% - 1px), #e0ebe5 calc(25% - 1px) 25%);
+}
+
+#stress .stress-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+#stress .stress-bin {
+  flex: 1 0 0;
+  min-width: 0;
+  height: var(--stress-height, 0%);
+  background: var(--stress-crossing);
+  border-radius: 2px 2px 0 0;
+}
+
+#stress .stress-bin[data-side="negative"] {
+  background: var(--stress-negative);
+}
+
+#stress .stress-bin[data-side="positive"] {
+  background: var(--stress-positive);
+}
+
+#stress .stress-zero {
+  position: absolute;
+  bottom: 0;
+  top: 0;
+  left: var(--stress-zero, 50%);
+  z-index: 1;
+  border-inline-start: 1px dashed #173732;
+}
+
+#stress .stress-zero span {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  transform: translateX(-50%);
+  border: 1px solid #b8cfc2;
+  border-radius: 4px;
+  padding: 1px 4px;
+  background: #fff;
+  color: #173732;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+#stress .stress-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--stress-muted);
+  font-size: 12px;
+}
+
+#stress figcaption {
+  margin-top: 9px;
+  color: var(--stress-muted);
+  font-size: 13px;
+}
+
+#stress .stress-outcome-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-inline-size: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+#stress .stress-outcome-picker legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--stress-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+#stress .stress-outcome-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--stress-border);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+#stress .stress-outcome-picker label:is(:hover,:focus-within) {
+  border-color: var(--stress-accent);
+  background: #f4faf7;
+}
+
+#stress .stress-outcome-picker label:has(input:checked) {
+  border-color: var(--stress-accent);
+  background: var(--stress-soft);
+}
+
+#stress .stress-outcome-picker input {
+  inline-size: 14px;
+  block-size: 14px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--stress-accent);
+}
+
+#stress .stress-outcomes {
+  display: block;
+  margin: 14px 0 0;
+}
+
+#stress .stress-outcome-rows {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#stress .stress-outcome-row {
+  --outcome-ink: #4c686b;
+  margin: 0;
+  padding: 5px 9px 2px;
+  border-radius: 7px;
+  background: #f5f8f7;
+}
+
+#stress .stress-outcome-row[data-series="axiom"] {
+  --outcome-ink: var(--stress-accent);
+  background: #edf8f0;
+}
+
+#stress .stress-outcome-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+}
+
+#stress .stress-outcome-label strong {
+  color: var(--outcome-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#stress .stress-outcome-row svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 24px;
+  overflow: visible;
+}
+
+#stress .stress-outcome-row svg line {
+  vector-effect: non-scaling-stroke;
+}
+
+#stress .stress-outcome-track {
+  stroke: #c4d3cb;
+}
+
+#stress .stress-outcome-zero {
+  stroke: #526b67;
+  stroke-dasharray: 2 2;
+}
+
+#stress .stress-outcome-whisker,
+#stress .stress-outcome-middle {
+  stroke: var(--outcome-ink);
+  stroke-linecap: round;
+}
+
+#stress .stress-outcome-whisker {
+  stroke-width: 2;
+}
+
+#stress .stress-outcome-middle {
+  stroke-width: 8;
+}
+
+#stress .stress-outcome-median {
+  fill: white;
+  stroke: var(--outcome-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+#stress .stress-outcome-axis {
+  padding-inline: calc(9px + 2%);
+  font-variant-numeric: tabular-nums;
+}
+
+#stress .stress-outcome-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+
+#stress .stress-outcome-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#stress .stress-outcome-legend i {
+  display: inline-block;
+  border-radius: 10px;
+  background: var(--stress-muted);
+}
+
+#stress .stress-outcome-legend .stress-outcome-dot {
+  inline-size: 9px;
+  block-size: 9px;
+  background: white;
+  border: 2px solid var(--stress-muted);
+}
+
+#stress .stress-outcome-band {
+  inline-size: 16px;
+  block-size: 7px;
+}
+
+#stress .stress-outcome-line {
+  inline-size: 16px;
+  block-size: 2px;
+}
+
+#stress .stress-values {
+  margin-top: 14px;
+  border-top: 1px solid var(--stress-border);
+  padding-top: 10px;
+}
+
+#stress .stress-values summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+#stress .stress-table-scroll {
+  overflow-x: auto;
+  width: 100%;
+  margin-top: 10px;
+}
+
+#stress #stress-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#stress #stress-table :is(th, td) {
+  position: static;
+  min-width: 78px;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e0ebe5;
+  text-align: right;
+  font-size: 13px;
+  white-space: normal;
+}
+
+#stress #stress-table :is(th, td):first-child {
+  text-align: left;
+}
+
+#stress #stress-table thead th {
+  background: var(--stress-soft);
+  color: var(--stress-muted);
+  vertical-align: bottom;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+#stress #stress-table tbody tr:first-child {
+  color: #0b5845;
+  font-weight: 680;
+}
+
+#stress .stress-table-hint {
+  display: none;
+}
+
+#stress .stress-history,
+#stress .stress-method {
+  margin-top: 14px;
+}
+
+#stress .stress-history {
+  border-inline-start: 3px solid #568e79;
+}
+
+#stress .stress-method summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+#stress .stress-method p {
+  max-width: 88ch;
+  color: var(--stress-muted);
+}
+
+@media (max-width: 1000px) {
+  #stress .stress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  #stress .stress-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #stress .stress-fields label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  #stress .stress-hero {
+    align-items: flex-start;
+    gap: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  #stress .stress-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #stress .stress-plot {
+    height: 150px;
+  }
+
+  #stress #stress-table {
+    min-width: 470px;
+  }
+
+  #stress .stress-table-hint {
+    display: block;
+  }
+
+  #stress .stress-summary {
+    gap: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stress :is(.stress-run,.stress-action-arrow,.stress-outcome-picker label) {
+    transition: none;
+  }
+
+  #stress .stress-run:not([aria-disabled="true"]):is(:hover,:focus-visible) .stress-action-arrow {
+    transform: none;
+  }
+
+  #stress-results:not([hidden]) .stress-summary::after {
+    animation: none;
+  }
+}

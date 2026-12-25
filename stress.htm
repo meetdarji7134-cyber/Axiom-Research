@@ -1,0 +1,136 @@
+<section id="stress" hidden aria-labelledby="stress-title">
+  <header class="stress-hero">
+    <div>
+      <h2 id="stress-title">Portfolio Stress Test</h2>
+      <p>How often does Axiom 7 trail its benchmarks across different mixes of market days?</p>
+      <p class="stress-setup">Start with Axiom’s reference replay. Give Axiom 7, the SOXX semiconductor ETF, and an equal-weight basket of ten stocks the same sampled days.</p>
+    </div>
+    <p class="stress-sample" id="stress-sample">Source: Axiom’s continuous Research replay</p>
+  </header>
+
+  <form id="stress-form" class="stress-form" aria-label="Stress test settings">
+    <div class="stress-fields">
+      <label for="stress-window">Reference period
+        <select id="stress-window" name="window" required></select>
+      </label>
+      <label for="stress-horizon">Path length
+        <select id="stress-horizon" name="horizon">
+          <option value="21">21 sessions</option>
+          <option value="63">63 sessions</option>
+          <option value="126">126 sessions</option>
+          <option value="252" selected>252 sessions</option>
+        </select>
+      </label>
+      <label for="stress-block">Average block length
+        <select id="stress-block" name="block">
+          <option value="5">5 sessions</option>
+          <option value="10">10 sessions</option>
+          <option value="20" selected>20 sessions</option>
+          <option value="40">40 sessions</option>
+        </select>
+      </label>
+      <label for="stress-paths">Simulated paths
+        <select id="stress-paths" name="paths">
+          <option value="1000">1,000</option>
+          <option value="3000" selected>3,000</option>
+          <option value="10000">10,000</option>
+        </select>
+      </label>
+      <label for="stress-seed">Random seed
+        <input type="number" id="stress-seed" name="seed" min="0" max="4294967295" step="1" inputmode="numeric" value="125" required>
+      </label>
+    </div>
+    <div class="stress-form-footer">
+      <p>Longer blocks keep more consecutive market days together. Use the same settings and seed to repeat a run.</p>
+      <button class="stress-run" id="stress-run" type="submit">Run stress test <span class="stress-action-arrow" aria-hidden="true">→</span></button>
+    </div>
+  </form>
+
+  <p id="stress-status" class="stress-status" role="status" aria-live="polite"></p>
+
+  <div id="stress-results" hidden>
+    <section class="stress-summary" aria-label="Benchmark comparisons">
+      <div class="stress-stat">
+        <p>Simulated paths where Axiom 7 trailed SOXX</p>
+        <strong id="stress-soxx"></strong>
+      </div>
+      <div class="stress-stat">
+        <p>Simulated paths where Axiom 7 trailed the equal-weight basket</p>
+        <strong id="stress-allten"></strong>
+      </div>
+      <div class="stress-summary-footer">
+        <div>
+          <p class="stress-scenario" id="stress-scenario"></p>
+          <p class="stress-scenario">The paths measure sensitivity to the sampled days. The original portfolio decisions stay fixed.</p>
+        </div>
+        <button class="stress-export" id="stress-export" type="button">Save run report</button>
+      </div>
+    </section>
+
+    <div class="stress-grid">
+      <section class="stress-card" aria-labelledby="stress-gap-title">
+        <h3 id="stress-gap-title">Axiom 7 return minus SOXX</h3>
+        <p class="stress-muted">Bars count paths by return gap in percentage points. Left of zero, Axiom 7 finished behind SOXX.</p>
+        <figure class="stress-figure" aria-labelledby="stress-gap-title" aria-describedby="stress-distribution">
+          <div class="stress-plot" aria-hidden="true">
+            <div id="stress-bars" class="stress-bars"></div>
+            <div id="stress-zero" class="stress-zero"><span>0 pp</span></div>
+          </div>
+          <div class="stress-axis" aria-hidden="true"><span id="stress-min"></span><span id="stress-max"></span></div>
+          <figcaption id="stress-distribution"></figcaption>
+        </figure>
+      </section>
+
+      <section class="stress-card" aria-labelledby="stress-table-title">
+        <h3 id="stress-table-title">Simulated portfolio outcomes</h3>
+        <fieldset id="stress-outcome-picker" class="stress-outcome-picker">
+          <legend>Compare by</legend>
+          <label><input type="radio" name="stress-outcome" value="terminalReturn" checked> Ending return</label>
+          <label><input type="radio" name="stress-outcome" value="maxDrawdown"> Largest decline</label>
+        </fieldset>
+        <p class="stress-muted" id="stress-outcome-message"></p>
+        <figure class="stress-outcomes" aria-labelledby="stress-table-title" aria-describedby="stress-outcome-message">
+          <ul id="stress-outcome-rows" class="stress-outcome-rows" role="list"></ul>
+          <div class="stress-axis stress-outcome-axis" aria-hidden="true">
+            <span id="stress-outcome-min"></span><span id="stress-outcome-max"></span>
+          </div>
+          <figcaption class="stress-outcome-legend">
+            <span><i class="stress-outcome-dot" aria-hidden="true"></i> Median</span>
+            <span><i class="stress-outcome-band" aria-hidden="true"></i> Middle 50%</span>
+            <span><i class="stress-outcome-line" aria-hidden="true"></i> Middle 90%</span>
+          </figcaption>
+        </figure>
+        <details class="stress-values">
+          <summary>View exact results</summary>
+          <div class="stress-table-scroll" tabindex="0" role="region" aria-label="Scrollable table of simulated portfolio outcomes">
+            <table id="stress-table" aria-labelledby="stress-table-title">
+              <thead>
+                <tr>
+                  <th scope="col">Portfolio</th>
+                  <th scope="col">Median net return</th>
+                  <th scope="col">Middle 90% net return</th>
+                  <th scope="col">Median max drawdown</th>
+                  <th scope="col">95th percentile max drawdown</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="stress-muted stress-table-hint">Scroll the table to see every metric.</p>
+        </details>
+      </section>
+    </div>
+
+    <section class="stress-card stress-history" aria-labelledby="stress-history-title">
+      <h3 id="stress-history-title">Original replay for the full reference period</h3>
+      <p id="stress-history"></p>
+    </section>
+  </div>
+
+  <details class="stress-card stress-method">
+    <summary>How the reference sample becomes a path</summary>
+    <p>Axiom starts at a randomly chosen day and draws a block of consecutive daily returns. Blocks can wrap from the last day to the first. The average block length controls how often Axiom jumps to a new starting date, and any day can appear more than once.</p>
+    <p>Axiom compounds the recorded account returns. Each sampled return already reflects that day’s original holdings and trading costs. The replay charges 0.05% on each buy or sell. Sampling begins after the opening trade, so only the full original replay includes opening costs.</p>
+    <p>The result depends on the reference period and fixed list of stocks. Test the same rules on new dates to see if the results hold.</p>
+  </details>
+</section>
