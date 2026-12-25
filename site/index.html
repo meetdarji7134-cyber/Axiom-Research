@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trace a portfolio decision from SEC filings to weights, backtests, and a paper study. Try the interactive research notebook.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Axiom Research | What did the quieter portfolio cost?">
+  <meta property="og:description" content="Trace a portfolio decision from SEC filings to weights, backtests, and a paper study. Try the interactive research notebook.">
+  <meta property="og:url" content="https://meetdarji7134-cyber.github.io/Axiom-Research/site/">
+  <meta property="og:image" content="https://meetdarji7134-cyber.github.io/Axiom-Research/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light">
+  <title>Axiom Research | Portfolio Research Notebook</title>
+  <link rel="stylesheet" href="landing.css">
+  <script src="../vendor/ola/ola.min.js" defer></script>
+  <script src="landing.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="index.html">Axiom<span>.</span></a>
+    <nav aria-label="Landing page">
+      <a href="#workspace">Workbench</a>
+      <a href="#setup">Setup</a>
+      <a class="direction" href="../Axiom_125.html">Open app <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="introduction shell" aria-labelledby="hero-title">
+      <div class="opening">
+        <p class="byline">A research notebook by Meet Darji</p>
+        <h1 id="hero-title">What did the quieter portfolio <em>cost?</em></h1>
+        <p class="intro">I built Axiom to answer that question. It compares a portfolio weighted for lower volatility with the same stocks held at equal weight, and shows which data each decision could use.</p>
+        <div class="opening-actions">
+          <a class="primary direction" href="../Axiom_125.html#optimizer">Open Validation <span aria-hidden="true">↗</span></a>
+          <a class="direction" href="#decision">Follow the rebalance <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="offline-note">Offline demo with synthetic prices</p>
+      </div>
+
+      <article class="notebook" id="decision" data-trace aria-labelledby="notebook-title">
+        <header class="notebook-header">
+          <h2 id="notebook-title">One rebalance, in three steps</h2>
+          <time datetime="2026-11-02">Nov 2, 2026</time>
+        </header>
+        <div class="trace-tabs" data-trace-tabs aria-label="Rebalance steps" hidden>
+          <button type="button" id="tab-inputs" data-target="inputs"><span aria-hidden="true">01</span> Inputs</button>
+          <button type="button" id="tab-weights" data-target="weights"><span aria-hidden="true">02</span> Weights</button>
+          <button type="button" id="tab-replay" data-target="replay"><span aria-hidden="true">03</span> Replay</button>
+        </div>
+        <div class="instrument" data-instrument aria-hidden="true" hidden>
+          <div class="instrument-head"><span data-instrument-title></span><span data-instrument-context></span></div>
+          <div class="instrument-plot">
+            <span class="instrument-scale" data-instrument-scale></span>
+            <span class="instrument-scale instrument-scale-lower" data-instrument-scale></span>
+            <span class="instrument-bar" data-instrument-bar></span>
+            <span class="instrument-bar" data-instrument-bar></span>
+            <span class="instrument-bar" data-instrument-bar></span>
+            <span class="instrument-bar" data-instrument-bar></span>
+            <span class="instrument-cutoff" data-instrument-cutoff></span>
+          </div>
+          <div class="instrument-key" data-instrument-key hidden><span>Minimum variance</span><span>Equal weight</span></div>
+        </div>
+        <div class="trace-display">
+          <section class="trace-panel" id="inputs" data-trace-panel aria-labelledby="inputs-title">
+            <h3 id="inputs-title">Which prices count?</h3>
+            <p>The signal uses 126 completed daily returns through the Oct 30 close. The Nov 2 close is held back until the new weights are applied.</p>
+            <figure class="evidence days">
+              <div class="return-ruler" aria-hidden="true">
+                <div></div><span></span>
+              </div>
+              <figcaption><span>126 returns in the estimate</span><span>Oct 30<br>Signal cutoff</span></figcaption>
+            </figure>
+          </section>
+          <section class="trace-panel" id="weights" data-trace-panel aria-labelledby="weights-title">
+            <h3 id="weights-title">Why those weights?</h3>
+            <p>The optimizer uses how the stocks move together and caps each position at 35%. This rebalance puts money into five of the ten stocks.</p>
+            <figure class="evidence comparison" aria-labelledby="estimate-caption">
+              <figcaption id="estimate-caption">Estimated annual volatility on Oct 30</figcaption>
+              <dl>
+                <div><dt>Minimum variance</dt><dd><span class="estimate-bar" style="--bar-length:80.28%" aria-hidden="true"></span><strong data-estimate="optimized">10.68%</strong></dd></div>
+                <div><dt>Equal weight</dt><dd><span class="estimate-bar" style="--bar-length:100%" aria-hidden="true"></span><strong data-estimate="equal">13.31%</strong></dd></div>
+              </dl>
+            </figure>
+          </section>
+          <section class="trace-panel" id="replay" data-trace-panel aria-labelledby="replay-title">
+            <h3 id="replay-title">What happened next?</h3>
+            <p>The Nov 2 close puts the weights to work. Across the full monthly replay, minimum variance moved less and earned less, after fees.</p>
+            <figure class="evidence replay">
+              <figcaption>47 monthly allocations · Jan 2023 to Nov 2026</figcaption>
+              <table>
+                <thead><tr><th scope="col">Portfolio</th><th scope="col">Annualized volatility</th><th scope="col">Net return</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Minimum variance</th><td data-replay="optimized-volatility">11.00%</td><td data-replay="optimized-return">56.56%</td></tr>
+                  <tr><th scope="row">Equal weight</th><td data-replay="equal-volatility">14.63%</td><td data-replay="equal-return">97.32%</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </section>
+        </div>
+        <footer class="notebook-footer">
+          <p>Synthetic data · Historical example</p>
+          <button type="button" data-next class="direction" hidden>Next: weights <span aria-hidden="true">→</span></button>
+        </footer>
+      </article>
+    </section>
+
+    <section class="workbench shell" id="workspace" aria-labelledby="workspace-title">
+      <div>
+        <h2 id="workspace-title">From a filing to a test</h2>
+        <p>I built the portfolio rules, the replay, and the checks that make the numbers traceable. A local AI model can suggest questions to investigate from filing evidence. The optimizer and replay calculate the results.</p>
+        <ul class="work-links">
+          <li><a class="direction" href="../Axiom_125.html#company">Find the source filing <span aria-hidden="true">↗</span></a></li>
+          <li><a class="direction" href="../Axiom_125.html#attribution">See what drove returns <span aria-hidden="true">↗</span></a></li>
+          <li><a class="direction" href="../Axiom_125.html#stress">Compare stress outcomes <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <figure class="real-preview">
+        <img src="stress-preview.jpg" width="484" height="456" loading="lazy" decoding="async" alt="Axiom’s stress test compares simulated ending returns for Axiom 7, SOXX, and equal weight">
+        <figcaption>Axiom Stress Test, captured with synthetic prices</figcaption>
+      </figure>
+    </section>
+
+    <section class="setup shell" id="setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">Build it on your machine</h2>
+        <p>Use Python 3.14 and Node.js 26.13.1. Run these commands from the project folder, then open the packaged app in Chromium or Chrome.</p>
+      </div>
+      <div class="local-build">
+        <pre><code>python3 ci/generate_fixtures.py
+python3 pack.py</code></pre>
+        <a class="direction" href="../Axiom_125.html">Open Axiom_125.html <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span>Meet Darji · Axiom</span>
+    <a class="direction" href="https://github.com/meetdarji7134-cyber/Axiom-Research">GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
